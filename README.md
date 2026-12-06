@@ -1,34 +1,17 @@
 # Product Workspace
 
-Shared workspace configuration and product briefs for two products:
+This repository holds shared development rules and a Dear Diary HTML reference. Start with the [workspace instructions](AGENTS.md).
 
-- **Universal Billing & Inventory** — React 19, Vite, TypeScript
-- **Dear Diary** — Next.js, TypeScript, IndexedDB, Web Crypto API, and user-owned cloud storage
+## Local product checkouts
 
-This repository is intentionally a planning and development-rules workspace. Backend work with NestJS and PostgreSQL is deferred until a later phase.
+Each product has its own Git repository under `products/`. The parent repository ignores these checkouts. Product links resolve when the corresponding checkout is present locally.
 
-## Start here
+| Product | Current scope | Local documentation |
+| --- | --- | --- |
+| Universal Billing & Inventory (Nexora) | Frontend billing and inventory workflows using React 19, Vite, and TypeScript | [Product brief](products/nexora/README.md) |
+| Dear Diary | Client-first Next.js bookshelf and editor. Entries stay in memory and reset on reload. Encrypted local persistence and optional user-owned cloud sync are planned. | [Product brief](products/dear-diary/README.md) · [Development instructions](products/dear-diary/AGENTS.md) |
+| Sagi Services | Static website built with Astro and React | [Project README](products/sagiservices-static/README.md) |
 
-1. Read [`AGENTS.md`](AGENTS.md) before making changes.
-2. Read [`docs/AI-WORKSPACE.md`](docs/AI-WORKSPACE.md) for the complete development rules.
-3. Read the relevant product brief under [`products/`](products/).
+## Working directories
 
-## Repository layout
-
-```text
-.
-├── AGENTS.md
-├── docs/
-│   └── AI-WORKSPACE.md
-├── products/
-│   ├── universal-billing-inventory/
-│   │   └── README.md
-│   └── dear-diary/
-│       └── README.md
-└── .github/
-    └── pull_request_template.md
-```
-
-## Scope rule
-
-The two product briefs define the current scope. Do not introduce backend services, database migrations, authentication servers, or cloud-provider-specific infrastructure unless a product brief is updated first.
+At the workspace root, `bun run dev`, `bun run lint`, and `bun run build` serve, validate, and build the HTML reference. For product work, run the commands documented by that product from its own checkout.

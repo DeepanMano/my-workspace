@@ -1,0 +1,10 @@
+{
+  "name": "dear-diary-reference",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run scripts/serve.ts",
+    "lint": "bun run scripts/validate-html.ts",
+    "build": "bun run scripts/build.ts"
+  }
+}

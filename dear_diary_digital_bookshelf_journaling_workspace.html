@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Diary ♡ — Tactile Digital Bookshelf & Journal</title>
+
+  <!-- Google Fonts: Lora & Playfair Display for editorial warmth, Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for gentle procedural ambient rain & page rustle sounds (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Lora"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', '"Lora"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: {
+              50: '#FDFBF7',
+              100: '#F7F1E5',
+              200: '#EFE5D3',
+              300: '#E2D3B8',
+              800: '#4A3F35',
+              900: '#2E2620',
+            },
+            oak: {
+              light: '#D5B895',
+              mid: '#B99368',
+              dark: '#8C6842',
+              shadow: '#5D4226',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. AMBIENT LIGHTING & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --wall-bg-top: #FBF7F0;
+      --wall-bg-bottom: #EFE4D2;
+      --header-bg: rgba(251, 247, 240, 0.85);
+      --text-primary: #332922;
+      --text-secondary: #6E5D4F;
+      --text-muted: #968373;
+      --shelf-face: linear-gradient(180deg, #DFC29E 0%, #C6A176 60%, #A98155 100%);
+      --shelf-edge: #8C663E;
+      --bookcase-frame: linear-gradient(135deg, #CFAF88 0%, #B48E63 100%);
+      --bookcase-recess: linear-gradient(180deg, #B5926B 0%, #C8A780 18%, #C4A27A 85%, #A17E56 100%);
+      --window-shadow-opacity: 0.13;
+      --window-shadow-color: #6B5642;
+      --ambient-tint: rgba(255, 250, 240, 0);
+      --pill-bg: rgba(232, 220, 200, 0.65);
+      --pill-active-bg: #E5D6BE;
+      --card-surface: #FCF9F2;
+      --border-subtle: rgba(140, 104, 66, 0.18);
+    }
+
+    /* Golden Hour Theme */
+    body.theme-golden {
+      --wall-bg-top: #F9EAD6;
+      --wall-bg-bottom: #E8C7A1;
+      --header-bg: rgba(249, 234, 214, 0.86);
+      --text-primary: #3A2618;
+      --text-secondary: #734E34;
+      --text-muted: #9B7152;
+      --shelf-face: linear-gradient(180deg, #D9A978 0%, #BC8653 60%, #996638 100%);
+      --shelf-edge: #7A4E27;
+      --bookcase-frame: linear-gradient(135deg, #C79362 0%, #A67243 100%);
+      --bookcase-recess: linear-gradient(180deg, #9F6E42 0%, #B88557 18%, #B27E50 85%, #8D5D34 100%);
+      --window-shadow-opacity: 0.18;
+      --window-shadow-color: #7C441E;
+      --ambient-tint: rgba(255, 168, 76, 0.12);
+      --pill-bg: rgba(224, 185, 145, 0.55);
+      --pill-active-bg: #DFAF80;
+      --card-surface: #FDF5EA;
+      --border-subtle: rgba(153, 102, 56, 0.22);
+    }
+
+    /* Candlelight (Cozy Dark Mode) Theme */
+    body.theme-candle {
+      --wall-bg-top: #231C18;
+      --wall-bg-bottom: #17120F;
+      --header-bg: rgba(35, 28, 24, 0.88);
+      --text-primary: #F2E6D8;
+      --text-secondary: #C5B29E;
+      --text-muted: #8E7B68;
+      --shelf-face: linear-gradient(180deg, #6E5038 0%, #543B27 60%, #3E2A1B 100%);
+      --shelf-edge: #2B1C11;
+      --bookcase-frame: linear-gradient(135deg, #5D422D 0%, #442E1E 100%);
+      --bookcase-recess: linear-gradient(180deg, #352316 0%, #463020 18%, #412C1D 85%, #2B1B10 100%);
+      --window-shadow-opacity: 0.06;
+      --window-shadow-color: #000000;
+      --ambient-tint: radial-gradient(circle at 50% 28%, rgba(255, 178, 92, 0.14) 0%, rgba(15, 10, 8, 0.45) 75%);
+      --pill-bg: rgba(74, 56, 43, 0.65);
+      --pill-active-bg: #6B4F3B;
+      --card-surface: #2B221D;
+      --border-subtle: rgba(226, 200, 170, 0.14);
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--wall-bg-top) 0%, var(--wall-bg-bottom) 100%);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      transition: background 0.7s ease, color 0.5s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Plaster / Linen Wall Grain Overlay */
+    .wall-texture {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient Lighting Tint Overlay */
+    .ambient-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: var(--ambient-tint);
+      transition: background 0.7s ease;
+    }
+
+    /* Sunlit Windowpane Shadow Gobo on Top-Left Wall (Signature detail from reference) */
+    .window-shadow-gobo {
+      position: fixed;
+      top: 48px;
+      left: -30px;
+      width: 390px;
+      height: 350px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--window-shadow-opacity);
+      filter: blur(11px);
+      transform: perspective(600px) rotateY(18deg) rotateZ(-6deg) skewX(-8deg);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    body.theme-golden .window-shadow-gobo {
+      transform: perspective(600px) rotateY(24deg) rotateZ(-11deg) skewX(-14deg) scale(1.08);
+    }
+
+    /* ==========================================================================
+       2. TACTILE CLOTH-BOUND FRONT-FACING JOURNALS (HERO SHELF)
+       ========================================================================== */
+    .journal-cover {
+      position: relative;
+      border-radius: 5px 11px 11px 5px;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        -3px 4px 10px rgba(42, 29, 18, 0.18),
+        0 10px 20px -5px rgba(42, 29, 18, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .journal-cover:hover {
+      transform: translateY(-10px) rotate(-0.8deg);
+      box-shadow:
+        -5px 14px 24px rgba(42, 29, 18, 0.25),
+        0 18px 28px -6px rgba(42, 29, 18, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Linen fabric weave texture on book covers */
+    .cloth-weave {
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 3px);
+    }
+
+    /* Left Spine Crease & Stitched Binding */
+    .spine-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 11px;
+      width: 3px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.28) 60%, transparent 100%);
+    }
+
+    .stitched-border {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 16px;
+      right: 6px;
+      border: 1px dashed rgba(60, 45, 34, 0.24);
+      border-radius: 2px 8px 8px 2px;
+      pointer-events: none;
+    }
+
+    /* Realistic Stacked Page Edges on Right Side of Journal */
+    .page-edges-right {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -6px;
+      width: 7px;
+      border-radius: 0 4px 4px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #F6EFE2 0px,
+        #E4D8C4 1.5px,
+        #F8F3E8 3px
+      );
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.14);
+      z-index: -1;
+    }
+
+    /* Floating Wooden Shelf */
+    .floating-shelf {
+      height: 15px;
+      background: var(--shelf-face);
+      border-radius: 3px;
+      border-bottom: 3px solid var(--shelf-edge);
+      box-shadow:
+        0 12px 20px -4px rgba(45, 30, 15, 0.28),
+        0 4px 6px -1px rgba(45, 30, 15, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: background 0.6s ease;
+    }
+
+    /* ==========================================================================
+       3. LOWER RECESSED OAK BOOKCASE & VERTICAL SPINES
+       ========================================================================== */
+    .bookcase-frame {
+      background: var(--bookcase-frame);
+      padding: 13px;
+      border-radius: 8px;
+      box-shadow:
+        0 20px 38px -10px rgba(40, 26, 14, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: background 0.6s ease;
+    }
+
+    .bookcase-shelf-row {
+      background: var(--bookcase-recess);
+      box-shadow:
+        inset 0 10px 16px -6px rgba(42, 26, 12, 0.36),
+        inset 0 -4px 8px rgba(42, 26, 12, 0.22);
+      border-bottom: 11px solid #C29C70;
+      position: relative;
+      transition: background 0.6s ease;
+    }
+
+    .bookcase-shelf-row::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -11px;
+      height: 3px;
+      background: rgba(65, 42, 20, 0.45);
+    }
+
+    /* Individual Vertical Book Spine */
+    .book-spine {
+      position: relative;
+      border-radius: 3px 3px 2px 2px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
+      box-shadow:
+        inset 2px 0 3px rgba(255, 255, 255, 0.32),
+        inset -2px 0 4px rgba(0, 0, 0, 0.18),
+        1px 0 3px rgba(35, 22, 10, 0.25);
+    }
+
+    /* Top & bottom horizontal spine ridges */
+    .book-spine::before,
+    .book-spine::after {
+      content: '';
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    .book-spine::before { top: 8px; }
+    .book-spine::after { bottom: 8px; }
+
+    .book-spine:hover {
+      transform: translateY(-10px) scale(1.04);
+      z-index: 20;
+      box-shadow:
+        inset 2px 0 4px rgba(255, 255, 255, 0.45),
+        inset -2px 0 4px rgba(0, 0, 0, 0.2),
+        0 10px 18px rgba(30, 18, 8, 0.35);
+      filter: brightness(1.04);
+    }
+
+    /* ==========================================================================
+       4. OPEN JOURNAL SPREAD (READER / EDITOR MODAL)
+       ========================================================================== */
+    .open-book-spread {
+      background: #FCF8F0;
+      border-radius: 10px;
+      box-shadow:
+        0 30px 60px -12px rgba(25, 16, 8, 0.55),
+        0 0 0 1px rgba(120, 90, 60, 0.25);
+      position: relative;
+    }
+
+    /* Center Spine Crease Shadow */
+    .book-center-crease {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(65, 48, 32, 0.04) 45%,
+        rgba(45, 32, 20, 0.16) 50%,
+        rgba(65, 48, 32, 0.05) 55%,
+        transparent 100%
+      );
+    }
+
+    /* Subtle Ruled Notebook Paper */
+    .ruled-paper {
+      background-image: linear-gradient(to bottom, transparent 27px, rgba(165, 142, 118, 0.18) 28px);
+      background-size: 100% 28px;
+      line-height: 28px;
+    }
+
+    /* Custom Scrollbar for Library & Entries */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(140, 104, 66, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(140, 104, 66, 0.48);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes modalFadeOut {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(0.98) translateY(5px); }
+    }
+    @keyframes shelfBookRise {
+      from { opacity: 0; transform: translateY(18px) rotate(1deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0); }
+    }
+    @keyframes archiveBookRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pageTurn {
+      from { opacity: 0.35; transform: translateX(14px) rotateY(-2deg); }
+      to { opacity: 1; transform: translateX(0) rotateY(0); }
+    }
+    @keyframes inkSaved {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+    }
+    .animate-modal {
+      animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .modal-closing .animate-modal { animation: modalFadeOut 0.18s ease forwards; }
+    .shelf-book { opacity: 0; animation: shelfBookRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .archive-book { opacity: 0; animation: archiveBookRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .page-turn { animation: pageTurn 0.28s ease both; transform-origin: left center; }
+    .save-pulse { animation: inkSaved 0.45s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="theme-morning selection:bg-amber-200/60 selection:text-stone-900">
+
+  <!-- Ambient Visual Layers -->
+  <div class="wall-texture"></div>
+  <div class="ambient-overlay"></div>
+
+  <!-- Sunlit Windowpane Shadow Gobo (Top-Left Wall) -->
+  <svg class="window-shadow-gobo" viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Outer Window Frame -->
+    <rect x="10" y="10" width="300" height="280" rx="4" stroke="var(--window-shadow-color)" stroke-width="18" />
+    <!-- Vertical Mullions -->
+    <rect x="105" y="10" width="12" height="280" fill="var(--window-shadow-color)" />
+    <rect x="205" y="10" width="12" height="280" fill="var(--window-shadow-color)" />
+    <!-- Horizontal Transoms -->
+    <rect x="10" y="98" width="300" height="12" fill="var(--window-shadow-color)" />
+    <rect x="10" y="192" width="300" height="12" fill="var(--window-shadow-color)" />
+  </svg>
+
+  <!-- ========================================================================
+       1. TOP NAVIGATION & AMBIENT CONTROLS
+       ======================================================================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-500"
+          style="background-color: var(--header-bg); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+
+      <!-- Left: Brand Logo -->
+      <a href="#books" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group shrink-0">
+        <!-- Botanical Leaf & Quill Emblem -->
+        <div class="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:rotate-12"
+             style="background: var(--pill-bg);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19.5 4.5C14 4.5 7.5 8 5.5 16.5C5 18.5 4.5 20.5 4.5 20.5C4.5 20.5 6.5 20 8.5 19.5C17 17.5 20.5 11 20.5 5.5C20.5 4.95 20.05 4.5 19.5 4.5Z" fill="#7D8C6E" fill-opacity="0.85"/>
+            <path d="M5 20L15.5 9.5" stroke="#4D5942" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="font-display italic text-2xl sm:text-[26px] tracking-tight font-medium flex items-center gap-1.5">
+          Dear Diary
+          <span class="text-lg not-italic opacity-75 text-rose-700/80 dark:text-rose-300/80">♡</span>
+        </span>
+      </a>
+
+      <!-- Center: Search + Ambient Lighting + Sound Controls -->
+      <div class="hidden md:flex items-center gap-2.5 flex-1 max-w-xl justify-center">
+        <!-- Quick Search Bar -->
+        <div class="relative flex-1 max-w-xs">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search journals, tags, memories..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-9 pr-7 py-1.5 text-xs rounded-full border outline-none transition-all focus:ring-2 focus:ring-amber-700/20"
+            style="background: var(--pill-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs opacity-60 hover:opacity-100">✕</button>
+        </div>
+
+        <!-- Ambient Lighting / Time of Day Switcher -->
+        <div class="flex items-center p-0.5 rounded-full border text-xs"
+             style="background: var(--pill-bg); border-color: var(--border-subtle);"
+             role="group" aria-label="Ambient Lighting">
+          <button onclick="setTheme('morning')" id="btn-theme-morning"
+                  class="px-2.5 py-1 rounded-full flex items-center gap-1 font-medium transition-all shadow-sm"
+                  style="background: var(--pill-active-bg);" title="Morning Sun">
+            <span>☀️</span><span class="hidden lg:inline">Morning</span>
+          </button>
+          <button onclick="setTheme('golden')" id="btn-theme-golden"
+                  class="px-2.5 py-1 rounded-full flex items-center gap-1 font-medium transition-all opacity-75 hover:opacity-100"
+                  title="Golden Hour">
+            <span>🌅</span><span class="hidden lg:inline">Golden</span>
+          </button>
+          <button onclick="setTheme('candle')" id="btn-theme-candle"
+                  class="px-2.5 py-1 rounded-full flex items-center gap-1 font-medium transition-all opacity-75 hover:opacity-100"
+                  title="Candlelight">
+            <span>🕯️</span><span class="hidden lg:inline">Candle</span>
+          </button>
+        </div>
+
+        <!-- Ambient Sound Toggle (Gentle Rain & Page Rustle) -->
+        <button id="soundToggleBtn" onclick="toggleAmbientSound()"
+                class="px-3 py-1.5 rounded-full border text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-[1.02]"
+                style="background: var(--pill-bg); border-color: var(--border-subtle);"
+                title="Toggle Gentle Rain & Page Ambience">
+          <span id="soundIcon">🔇</span>
+          <span id="soundLabel" class="hidden xl:inline">Ambience</span>
+        </button>
+      </div>
+
+      <!-- Right: Navigation Pills -->
+      <nav class="flex items-center gap-1.5 shrink-0">
+        <button onclick="setNavTab('all')" id="nav-all"
+                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-sm"
+                style="background: var(--pill-active-bg);">
+          My Books
+        </button>
+        <button onclick="setNavTab('recent')" id="nav-recent"
+                class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all opacity-75 hover:opacity-100">
+          Recent Entries
+        </button>
+        <button onclick="setNavTab('favorites')" id="nav-favorites"
+                class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all opacity-75 hover:opacity-100 flex items-center gap-1">
+          <span>Favorites</span>
+          <span class="text-rose-600/80 text-xs">♥</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Search & Lighting Bar -->
+    <div class="flex md:hidden items-center justify-between gap-2 px-4 pb-2.5">
+      <input
+        type="text"
+        placeholder="Search books..."
+        oninput="handleSearch(this.value)"
+        class="flex-1 px-3 py-1 text-xs rounded-full border outline-none"
+        style="background: var(--pill-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+      />
+      <div class="flex items-center gap-1">
+        <button onclick="setTheme('morning')" class="p-1.5 rounded-full text-xs" style="background: var(--pill-bg);">☀️</button>
+        <button onclick="setTheme('golden')" class="p-1.5 rounded-full text-xs" style="background: var(--pill-bg);">🌅</button>
+        <button onclick="setTheme('candle')" class="p-1.5 rounded-full text-xs" style="background: var(--pill-bg);">🕯️</button>
+        <button onclick="toggleAmbientSound()" id="soundToggleMobile" class="p-1.5 rounded-full text-xs" style="background: var(--pill-bg);">🔇</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       ======================================================================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-16">
+
+    <!-- Optional View Banner when viewing "Recent Entries" or "Favorites" -->
+    <div id="viewContextBanner" class="hidden mb-6 p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3 transition-all"
+         style="background: var(--card-surface); border-color: var(--border-subtle);">
+      <div>
+        <h2 id="viewBannerTitle" class="font-serif text-lg font-medium">Recent Reflections</h2>
+        <p id="viewBannerSubtitle" class="text-xs opacity-75">Showing your most recently updated journals and saved memories.</p>
+      </div>
+      <button onclick="setNavTab('all')" class="text-xs px-3 py-1.5 rounded-full border font-medium hover:opacity-80"
+              style="border-color: var(--border-subtle);">
+        ← Back to Full Bookshelf
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         2. HERO SHELF ('PINNED & RECENT JOURNALS')
+         ====================================================================== -->
+    <section aria-label="Pinned and Recent Journals" class="mb-10">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <span class="text-[11px] uppercase tracking-[0.18em] font-semibold opacity-60">
+          Pinned &amp; Recent Journals
+        </span>
+        <span id="heroCountLabel" class="text-xs opacity-60 font-serif italic">
+          5 cloth-bound volumes on desk shelf
+        </span>
+      </div>
+
+      <!-- Journals Row sitting directly on the Floating Wooden Shelf -->
+      <div class="relative px-2 sm:px-6">
+        <div id="heroBooksGrid"
+             class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 items-end pb-[2px]">
+          <!-- Rendered dynamically via JS: "+ Add Book" slot + Featured Front-Facing Journals -->
+        </div>
+
+        <!-- Realistic Floating Oak Shelf -->
+        <div class="floating-shelf w-full relative z-10"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. LOWER MULTI-TIERED BOOKSHELF ('LIBRARY ARCHIVE')
+         ====================================================================== -->
+    <section aria-label="Library Archive Bookshelf" class="mt-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] uppercase tracking-[0.18em] font-semibold opacity-60">
+            Library Archive
+          </span>
+          <span id="archiveTotalBadge" class="text-[11px] px-2 py-0.5 rounded-full opacity-75"
+                style="background: var(--pill-bg);">
+            52 volumes
+          </span>
+        </div>
+        <p class="text-xs opacity-65 font-serif italic">
+          Hover a spine to inspect • Click any volume to open &amp; write
+        </p>
+      </div>
+
+      <!-- Recessed Oak Bookcase -->
+      <div class="bookcase-frame">
+        <div id="bookcaseRowsContainer" class="space-y-4">
+          <!-- 3 Shelves of Vertical Spines rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Spine Preview Tooltip (Follows hovered book spine) -->
+  <div id="spineTooltip"
+       class="fixed z-50 pointer-events-none opacity-0 transition-opacity duration-150 px-3.5 py-2.5 rounded-xl shadow-xl border backdrop-blur-md max-w-[230px]"
+       style="background: var(--card-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+    <div class="flex items-center gap-2 mb-1">
+      <span id="tooltipSwatch" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+      <p id="tooltipTitle" class="font-serif font-semibold text-sm leading-tight truncate">Book Title</p>
+    </div>
+    <p id="tooltipMeta" class="text-[11px] opacity-75">12 entries • Updated Nov 14</p>
+    <p id="tooltipSnippet" class="text-[11px] italic opacity-65 mt-1 line-clamp-2">"A quiet morning by the window..."</p>
+  </div>
+
+  <!-- ========================================================================
+       4A. CREATE CUSTOM JOURNAL MODAL ('+ ADD BOOK')
+       ======================================================================== -->
+  <div id="addBookModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/50 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-lg rounded-2xl p-6 sm:p-7 border shadow-2xl relative"
+         style="background: var(--card-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h3 class="font-display text-2xl font-medium">Bind a New Journal</h3>
+          <p class="text-xs opacity-70 mt-0.5">Craft a cloth-bound volume for your shelf.</p>
+        </div>
+        <button onclick="closeAddBookModal()" class="w-8 h-8 rounded-full flex items-center justify-center opacity-60 hover:opacity-100"
+                style="background: var(--pill-bg);">✕</button>
+      </div>
+
+      <form id="addBookForm" onsubmit="handleCreateBook(event)" class="space-y-4">
+        <!-- Title Input -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-1.5">Journal Title</label>
+          <input id="newBookTitle" type="text" required maxlength="28" placeholder="e.g., Autumn Letters, Garden Notes..."
+                 class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-serif outline-none focus:ring-2 focus:ring-amber-700/30"
+                 style="background: var(--pill-bg); border-color: var(--border-subtle); color: var(--text-primary);" />
+        </div>
+
+        <!-- Cover Color Swatches -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-2">Linen Cloth Color</label>
+          <div id="colorSwatches" class="grid grid-cols-6 gap-2.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Cover Emblem Selector -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-2">Cover Art Emblem</label>
+          <div id="emblemSelector" class="grid grid-cols-5 gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Destination Shelf -->
+        <div class="flex items-center justify-between pt-1">
+          <label class="text-xs font-medium opacity-80 flex items-center gap-2 cursor-pointer">
+            <input id="pinToHeroCheck" type="checkbox" checked class="rounded accent-amber-800 w-4 h-4" />
+            <span>Display front-facing on top floating shelf</span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t" style="border-color: var(--border-subtle);">
+          <button type="button" onclick="closeAddBookModal()"
+                  class="px-4 py-2 rounded-full text-xs font-medium opacity-75 hover:opacity-100">
+            Cancel
+          </button>
+          <button type="submit"
+                  class="px-5 py-2.5 rounded-full text-xs font-semibold text-amber-50 bg-[#7A5C43] hover:bg-[#644A34] shadow-md transition-all">
+            Place on Shelf ♡
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4B. INTERACTIVE OPEN-BOOK JOURNAL READER & ENTRY EDITOR MODAL
+       ======================================================================== -->
+  <div id="journalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-6 bg-stone-950/60 backdrop-blur-sm">
+    <div class="animate-modal open-book-spread w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden text-stone-800 border-8"
+         id="openBookFrame" style="border-color: #D6C3A9;">
+
+      <!-- Top Book Ribbon Bar -->
+      <div class="px-4 sm:px-6 py-3 bg-[#F4ECE0] border-b border-stone-300/60 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modalBookSwatch" class="w-4 h-4 rounded-full shadow-inner shrink-0"></span>
+          <h2 id="modalBookTitle" class="font-display italic text-xl sm:text-2xl font-medium text-stone-800 truncate">
+            My Diary
+          </h2>
+          <button id="modalFavBtn" onclick="toggleCurrentBookFavorite()"
+                  class="px-2.5 py-0.5 rounded-full text-xs border border-stone-300 bg-white/70 hover:bg-rose-50 transition-colors"
+                  title="Favorite this journal">
+            ♡ Favorite
+          </button>
+          <button id="modalPinBtn" onclick="toggleCurrentBookPinned()"
+                  class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-xs border border-stone-300 bg-white/70 hover:bg-amber-50 transition-colors"
+                  title="Pin to top floating shelf">
+            📌 Pinned
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="pageIndicator" class="text-xs font-serif italic text-stone-500 hidden sm:inline">
+            Page 1 of 3
+          </span>
+          <button onclick="closeJournalModal()"
+                  class="w-8 h-8 rounded-full bg-stone-200/80 hover:bg-stone-300 text-stone-700 flex items-center justify-center text-sm font-medium transition-colors">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Page Open Book Spread -->
+      <div class="relative flex-1 grid grid-cols-1 md:grid-cols-2 overflow-y-auto book-center-crease">
+
+        <!-- LEFT PAGE: Reading Past Entries & Page Navigation -->
+        <div class="p-6 sm:p-9 border-b md:border-b-0 md:border-r border-stone-300/50 flex flex-col justify-between min-h-[360px]">
+          <div>
+            <!-- Entry Header -->
+            <div class="flex items-center justify-between border-b border-stone-300/70 pb-2.5 mb-4">
+              <div>
+                <p id="entryDateDisplay" class="font-serif italic text-sm text-stone-500">November 14, 2026</p>
+                <h3 id="entryTitleDisplay" class="font-display text-xl font-medium text-stone-800 mt-0.5">
+                  Morning light through the study window
+                </h3>
+              </div>
+              <span id="entryMoodDisplay" class="text-xs px-2.5 py-1 rounded-full bg-amber-100/80 text-amber-900 font-medium">
+                ☀️ Peaceful
+              </span>
+            </div>
+
+            <!-- Ruled Paper Body -->
+            <div id="entryBodyDisplay" class="ruled-paper font-serif text-[15px] text-stone-700 whitespace-pre-line min-h-[224px]">
+              <!-- Entry content rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Left Page Footer: Flip Pages Controls -->
+          <div class="flex items-center justify-between pt-5 mt-4 border-t border-stone-200/80">
+            <button id="prevPageBtn" onclick="changeEntryPage(-1)"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 hover:bg-stone-300/80 text-stone-700 disabled:opacity-35 transition-all">
+              ← Previous Entry
+            </button>
+            <div id="pageDots" class="flex items-center gap-1.5">
+              <!-- Dots rendered via JS -->
+            </div>
+            <button id="nextPageBtn" onclick="changeEntryPage(1)"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 hover:bg-stone-300/80 text-stone-700 disabled:opacity-35 transition-all">
+              Next Entry →
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: Write & Save a New Diary Entry -->
+        <div class="p-6 sm:p-9 flex flex-col justify-between bg-[#FAF5EB]/60">
+          <form id="newEntryForm" onsubmit="handleSaveEntry(event)" class="flex flex-col h-full justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-stone-300/70 pb-2.5 mb-4">
+                <div>
+                  <p class="font-serif italic text-xs text-stone-500" id="todayDateLabel">Wednesday, November 18, 2026</p>
+                  <p class="font-display text-lg font-medium text-stone-800">Write a New Page</p>
+                </div>
+
+                <!-- Mood Tag Selector -->
+                <select id="newEntryMood"
+                        class="text-xs px-2.5 py-1.5 rounded-full border border-stone-300 bg-white/80 text-stone-700 outline-none cursor-pointer">
+                  <option value="☀️ Peaceful">☀️ Peaceful</option>
+                  <option value="🌿 Grateful">🌿 Grateful</option>
+                  <option value="✨ Inspired">✨ Inspired</option>
+                  <option value="🌧️ Reflective">🌧️ Reflective</option>
+                  <option value="☕ Cozy">☕ Cozy</option>
+                </select>
+              </div>
+
+              <!-- New Entry Heading -->
+              <input id="newEntryTitle" type="text" required placeholder="Give today's page a title..."
+                     class="w-full bg-transparent border-b border-stone-300/60 pb-1.5 mb-3 font-serif text-base font-medium text-stone-800 placeholder:text-stone-400 outline-none focus:border-amber-700" />
+
+              <!-- New Entry Ruled Textarea -->
+              <textarea id="newEntryBody" required rows="8"
+                        placeholder="Dear Diary, today I noticed..."
+                        class="w-full ruled-paper bg-transparent font-serif text-[15px] text-stone-800 placeholder:text-stone-400/90 outline-none resize-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-2 border-t border-stone-200/80">
+              <span id="saveFeedbackMsg" class="text-xs font-serif italic text-emerald-700 opacity-0 transition-opacity">
+                ✓ Ink dried &amp; saved to journal
+              </span>
+              <button type="submit"
+                      class="px-5 py-2 rounded-full text-xs font-semibold text-amber-50 bg-[#7A5C43] hover:bg-[#614732] shadow-sm transition-all flex items-center gap-1.5">
+                <span>✒️ Save Entry</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. APPLICATION STATE, SEED DATA & INTERACTIVE LOGIC
+       ======================================================================== -->
+  <script>
+    // Curated Pastel Cloth Palette matching the warm tactile aesthetic
+    const CLOTH_PALETTE = [
+      { id: 'sand',       name: 'Oatmeal Linen',   bg: '#D8C7AE', border: '#BFA98B', text: '#352A21' },
+      { id: 'dusty-blue', name: 'Dusty Sky',       bg: '#AFC0CA', border: '#8FA4B2', text: '#26343D' },
+      { id: 'blush',      name: 'Pressed Rose',    bg: '#D8B4AC', border: '#BD9289', text: '#3D2723' },
+      { id: 'sage',       name: 'Pressed Sage',    bg: '#BCC5B1', border: '#9BA68E', text: '#2B3324' },
+      { id: 'lavender',   name: 'Dried Lavender',  bg: '#C5B8CC', border: '#A797B0', text: '#312638' },
+      { id: 'terracotta', name: 'Warm Clay',       bg: '#C69784', border: '#A87764', text: '#362119' },
+      { id: 'ochre',      name: 'Honey Ochre',     bg: '#D6BE93', border: '#B99E70', text: '#382D1B' },
+      { id: 'slate',      name: 'Misty Slate',     bg: '#B4BECA', border: '#95A2B0', text: '#272F38' }
+    ];
+
+    // Botanical & Minimalist Cover Art SVG Generators
+    const COVER_EMBLEMS = {
+      fern: {
+        label: 'Fern',
+        svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <path d="M22 52C26 40 34 26 44 14" stroke="#6E7855" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="38" cy="18" rx="6" ry="2.6" transform="rotate(-35 38 18)" fill="#7B8660"/>
+          <ellipse cx="33" cy="25" rx="6.5" ry="2.8" transform="rotate(-35 33 25)" fill="#7B8660"/>
+          <ellipse cx="28" cy="33" rx="6.5" ry="2.8" transform="rotate(-35 28 33)" fill="#7B8660"/>
+          <ellipse cx="24" cy="41" rx="5.5" ry="2.5" transform="rotate(-35 24 41)" fill="#7B8660"/>
+          <ellipse cx="43" cy="23" rx="5.5" ry="2.5" transform="rotate(20 43 23)" fill="#6E7855"/>
+          <ellipse cx="39" cy="31" rx="6.5" ry="2.8" transform="rotate(20 39 31)" fill="#6E7855"/>
+          <ellipse cx="34" cy="39" rx="6.5" ry="2.8" transform="rotate(20 34 39)" fill="#6E7855"/>
+          <ellipse cx="29" cy="46" rx="5" ry="2.3" transform="rotate(20 29 46)" fill="#6E7855"/>
+        </svg>`
+      },
+      mountains: {
+        label: 'Peaks',
+        svg: `<svg width="96" height="58" viewBox="0 0 96 58" fill="none">
+          <path d="M6 52L34 20L56 44L70 28L90 52H6Z" fill="#7D96A6" fill-opacity="0.65"/>
+          <path d="M28 52L54 18L84 52H28Z" fill="#637E90" fill-opacity="0.82"/>
+        </svg>`
+      },
+      sunset: {
+        label: 'Horizon',
+        svg: `<div class="w-24 h-14 rounded-sm border-2 border-white/80 overflow-hidden shadow-sm mx-auto relative"
+                   style="background: linear-gradient(180deg, #C79995 0%, #E7C39C 62%, #8F6F66 63%, #785B54 100%);">
+                <div class="w-4 h-4 rounded-full bg-[#FFF2C6] absolute right-4 bottom-5 shadow-[0_0_10px_#FFF2C6]"></div>
+              </div>`
+      },
+      daisy: {
+        label: 'Blossom',
+        svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <path d="M32 34V54" stroke="#6E7A58" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="27" cy="45" rx="5" ry="2.4" transform="rotate(-25 27 45)" fill="#7A8762"/>
+          <ellipse cx="32" cy="21" rx="3.5" ry="7" fill="#FAF6EE"/>
+          <ellipse cx="32" cy="37" rx="3.5" ry="7" fill="#FAF6EE"/>
+          <ellipse cx="24" cy="29" rx="7" ry="3.5" fill="#FAF6EE"/>
+          <ellipse cx="40" cy="29" rx="7" ry="3.5" fill="#FAF6EE"/>
+          <ellipse cx="26.5" cy="23.5" rx="3.5" ry="6.5" transform="rotate(-45 26.5 23.5)" fill="#F5EFE2"/>
+          <ellipse cx="37.5" cy="34.5" rx="3.5" ry="6.5" transform="rotate(-45 37.5 34.5)" fill="#F5EFE2"/>
+          <ellipse cx="37.5" cy="23.5" rx="3.5" ry="6.5" transform="rotate(45 37.5 23.5)" fill="#F5EFE2"/>
+          <ellipse cx="26.5" cy="34.5" rx="3.5" ry="6.5" transform="rotate(45 26.5 34.5)" fill="#F5EFE2"/>
+          <circle cx="32" cy="29" r="4.2" fill="#E3B464"/>
+        </svg>`
+      },
+      moon: {
+        label: 'Crescent',
+        svg: `<svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+          <path d="M35 14C26.7 14 20 20.7 20 29C20 37.3 26.7 44 35 44C37.5 44 39.8 43.4 41.9 42.3C36.4 41.2 32.2 36.3 32.2 30.4C32.2 24.5 36.4 19.6 41.9 18.5C39.8 17.4 37.5 14 35 14Z" fill="#F8F1E3" fill-opacity="0.85"/>
+          <circle cx="42" cy="22" r="1.5" fill="#F8F1E3"/>
+          <circle cx="45" cy="30" r="1" fill="#F8F1E3"/>
+        </svg>`
+      }
+    };
+
+    // Initial Featured & Archive Books (Faithful to the reference screenshot + rich sample entries)
+    const INITIAL_BOOKS = [
+      {
+        id: 'b-1',
+        title: 'My Diary',
+        colorId: 'sand',
+        emblem: 'fern',
+        pinned: true,
+        favorite: true,
+        updatedAt: 'Nov 17, 2026',
+        entries: [
+          {
+            date: 'November 17, 2026',
+            title: 'Quiet tea before the house wakes',
+            mood: '☀️ Peaceful',
+            body: 'The morning light cast long windowpane shadows across the oak desk today. I brewed chamomile tea and spent twenty unhurried minutes listening to the rain tap against the glass.\n\nSometimes the smallest rituals anchor the entire week.'
+          },
+          {
+            date: 'November 12, 2026',
+            title: 'Notes on slowing down',
+            mood: '🌿 Grateful',
+            body: 'Finished reading two chapters in the armchair this evening. Made a promise to keep my evenings screen-free after nine so there is always room for quiet reflection.'
+          }
+        ]
+      },
+      {
+        id: 'b-2',
+        title: 'Travel Stories',
+        colorId: 'dusty-blue',
+        emblem: 'mountains',
+        pinned: true,
+        favorite: true,
+        updatedAt: 'Nov 15, 2026',
+        entries: [
+          {
+            date: 'November 15, 2026',
+            title: 'Mist over the northern ridge',
+            mood: '✨ Inspired',
+            body: 'We reached the stone overlook just as the blue fog began lifting off the cedar valley. Everything smelled of pine needles and damp earth.\n\nTucked a pressed fern leaf between pages 42 and 43 so I never forget this crisp mountain air.'
+          },
+          {
+            date: 'October 28, 2026',
+            title: 'Train window sketches',
+            mood: '☕ Cozy',
+            body: 'Watched coastal villages blur past in shades of terracotta and seafoam. Bought warm cinnamon buns at the platform bakery.'
+          }
+        ]
+      },
+      {
+        id: 'b-3',
+        title: 'Our Story',
+        colorId: 'blush',
+        emblem: 'sunset',
+        pinned: true,
+        favorite: true,
+        updatedAt: 'Nov 16, 2026',
+        entries: [
+          {
+            date: 'November 16, 2026',
+            title: 'Golden hour by the pier',
+            mood: '☀️ Peaceful',
+            body: 'We walked until the sky turned apricot and rose over the water. You pointed out the first evening star while we shared an old wool blanket on the bench.\n\nEvery ordinary Sunday feels like a chapter worth keeping.'
+          }
+        ]
+      },
+      {
+        id: 'b-4',
+        title: 'Family Memories',
+        colorId: 'sage',
+        emblem: 'fern',
+        pinned: true,
+        favorite: false,
+        updatedAt: 'Nov 10, 2026',
+        entries: [
+          {
+            date: 'November 10, 2026',
+            title: 'Sunday kitchen table',
+            mood: '🌿 Grateful',
+            body: 'Grandmother’s handwritten recipe cards were spread across the linen tablecloth while soup simmered on the stove. Everyone stayed two hours past dessert just telling old stories.'
+          }
+        ]
+      },
+      {
+        id: 'b-5',
+        title: 'Little Moments',
+        colorId: 'lavender',
+        emblem: 'daisy',
+        pinned: true,
+        favorite: true,
+        updatedAt: 'Nov 18, 2026',
+        entries: [
+          {
+            date: 'November 18, 2026',
+            title: 'Wildflowers in a jam jar',
+            mood: '☕ Cozy',
+            body: 'Found three late-blooming daisies along the garden path and placed them beside my inkwell. A gentle reminder that beauty rarely announces itself loudly.'
+          }
+        ]
+      }
+    ];
+
+    // Titles for the 3-tier Library Archive Bookshelf (matching the charming spine titles in the reference)
+    const ARCHIVE_SPINE_TITLES = [
+      // Shelf 1
+      '2026 Memories', 'Recipes & Notes', 'Work Journal', 'Reading Journal', 'Quiet Mornings',
+      'Summer Letters', 'Rainy Sundays', 'Garden Notes', 'Sunday Baking', 'Road Trips',
+      'Little Wins', 'Blooming Pages', 'City Walks', 'By the Sea', 'Autumn Days',
+      'Winter Light', 'Spring List', 'Night Thoughts', 'Tea & Stories', 'Field Notes',
+      'Home Again', 'Weekend Plans', 'Letters to Me', 'Between Pages', 'Old Photos',
+      'Family Table', 'Fresh Starts', 'Mountain Air', 'The Long Way',
+      // Shelf 2
+      'Book Club', 'Slow Living', 'Small Kindness', 'Kitchen Notes', 'Coffee Dates',
+      'Sketchbook', 'The Music Room', 'Favorite Places', 'Dreaming Things', 'Birthday Notes',
+      'Holiday Home', 'Market Mornings', 'Little Escapes', 'Everyday Magic', 'First Light',
+      'Backyard Birds', 'Coastal Days', 'Dream Notes', 'Cinema Nights', 'Train Windows',
+      'June Stories', 'Moon Journal', 'The Picnic', 'Desk Drawer', 'Sunday Reads',
+      'Tiny Adventures', 'Paint & Paper', 'Late Blooms', 'Home Projects',
+      // Shelf 3
+      'Songs & Lyrics', 'Wishlist', 'Open Windows', 'Moments', 'Through Seasons', 'Next Chapter'
+    ];
+
+    // Application State
+    let books = [];
+    let currentFilterTab = 'all'; // 'all' | 'recent' | 'favorites'
+    let searchQuery = '';
+    let activeBookId = null;
+    let activeEntryIndex = 0;
+    let selectedNewColorId = 'sand';
+    let selectedNewEmblem = 'fern';
+
+    // Tone.js Ambient Audio State
+    let isSoundPlaying = false;
+    let rainNoise = null;
+    let rainFilter = null;
+
+    // Initialize books from localStorage or build full library
+    function initLibrary() {
+      const saved = localStorage.getItem('dear_diary_books_v1');
+      if (saved) {
+        try {
+          books = JSON.parse(saved);
+          return;
+        } catch (e) {
+          console.warn('Resetting library seed');
+        }
+      }
+
+      books = [...INITIAL_BOOKS];
+
+      // Generate vertical archive spines with realistic heights and pastel cloth colors
+      ARCHIVE_SPINE_TITLES.forEach((title, idx) => {
+        const palette = CLOTH_PALETTE[idx % CLOTH_PALETTE.length];
+        const heightOffset = [0, 4, -3, 6, -2, 3, -4, 2][idx % 8];
+        const widthPx = [32, 34, 30, 36, 33][idx % 5];
+        const entryCount = (idx % 9) + 2;
+        const dayNum = ((idx * 3) % 27) + 1;
+
+        books.push({
+          id: `arch-${idx}`,
+          title,
+          colorId: palette.id,
+          emblem: Object.keys(COVER_EMBLEMS)[idx % 5],
+          pinned: false,
+          favorite: idx % 7 === 0,
+          heightOffset,
+          widthPx,
+          updatedAt: `Nov ${dayNum}, 2026`,
+          entries: [
+            {
+              date: `November ${dayNum}, 2026`,
+              title: `Reflections from ${title}`,
+              mood: ['☀️ Peaceful', '🌿 Grateful', '☕ Cozy', '✨ Inspired'][idx % 4],
+              body: `A quiet page tucked inside "${title}". Sunlight filters through the curtains while thoughts settle onto cream paper—preserving small moments before they drift away.`
+            }
+          ]
+        });
+      });
+
+      saveLibrary();
+    }
+
+    function saveLibrary() {
+      try {
+        localStorage.setItem('dear_diary_books_v1', JSON.stringify(books));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getPalette(colorId) {
+      return CLOTH_PALETTE.find(c => c.id === colorId) || CLOTH_PALETTE[0];
+    }
+
+    function isRecentBook(book) {
+      const updated = Date.parse(book.updatedAt);
+      return Number.isFinite(updated) && (Date.now() - updated) <= 1000 * 60 * 60 * 24 * 30;
+    }
+
+    function sortByUpdated(booksToSort) {
+      return [...booksToSort].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
+    }
+
+    // ========================================================================
+    // RENDER HERO SHELF & LIBRARY ARCHIVE
+    // ========================================================================
+    function renderAll() {
+      renderHeroShelf();
+      renderArchiveBookcase();
+    }
+
+    function matchesSearchAndTab(book) {
+      if (currentFilterTab === 'favorites' && !book.favorite) return false;
+      if (currentFilterTab === 'recent' && !isRecentBook(book)) return false;
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        const inTitle = book.title.toLowerCase().includes(q);
+        const inEntries = book.entries.some(
+          e => e.title.toLowerCase().includes(q) || e.body.toLowerCase().includes(q) || e.mood.toLowerCase().includes(q)
+        );
+        return inTitle || inEntries;
+      }
+      return true;
+    }
+
+    function renderHeroShelf() {
+      const container = document.getElementById('heroBooksGrid');
+      const countLabel = document.getElementById('heroCountLabel');
+
+      let heroBooks = books.filter(b => b.pinned && matchesSearchAndTab(b));
+      if (currentFilterTab === 'recent') {
+        heroBooks = sortByUpdated(books.filter(matchesSearchAndTab)).slice(0, 5);
+      }
+
+      countLabel.textContent = `${heroBooks.length} cloth-bound volume${heroBooks.length === 1 ? '' : 's'} on desk shelf`;
+
+      // 1. Far-left '+ Add Book' dashed slot (matching reference screenshot)
+      let html = `
+        <button onclick="openAddBookModal()"
+                class="group h-[205px] sm:h-[225px] w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-solid cursor-pointer"
+                style="border-color: var(--text-muted); background: rgba(255,255,255,0.14); color: var(--text-secondary);">
+          <span class="w-9 h-9 rounded-full flex items-center justify-center text-xl font-light transition-transform duration-300 group-hover:scale-110 group-hover:rotate-90"
+                style="background: var(--pill-bg);">+</span>
+          <span class="text-xs font-medium tracking-wide">Add Book</span>
+        </button>
+      `;
+
+      // 2. Render each front-facing pastel cloth-bound journal
+      heroBooks.forEach((book, index) => {
+        const palette = getPalette(book.colorId);
+        const emblemMarkup = COVER_EMBLEMS[book.emblem]?.svg || COVER_EMBLEMS.fern.svg;
+        const entryCount = book.entries.length;
+
+        html += `
+          <div onclick="openJournalModal('${book.id}')"
+               class="journal-cover shelf-book cloth-weave h-[215px] sm:h-[236px] w-full p-4 pl-6 flex flex-col items-center justify-between text-center group"
+               style="background-color: ${palette.bg}; color: ${palette.text}; animation-delay: ${Math.min(index * 55, 330)}ms;"
+               role="button" tabindex="0" onkeydown="activateBook(event, '${book.id}')" aria-label="Open ${escapeHtml(book.title)}">
+
+            <!-- Tactile Spine Crease, Stitched Border & Page Edges -->
+            <div class="spine-crease"></div>
+            <div class="stitched-border"></div>
+            <div class="page-edges-right"></div>
+
+            <!-- Hover Entry Count & Favorite Pill -->
+            <div class="w-full flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/55 backdrop-blur-xs shadow-2xs">
+                ${entryCount} ${entryCount === 1 ? 'page' : 'pages'}
+              </span>
+              <span class="text-xs">${book.favorite ? '♥' : '♡'}</span>
+            </div>
+
+            <!-- Serif Journal Title -->
+            <div class="z-10 px-1 mt-1">
+              <h3 class="font-serif italic text-lg sm:text-[21px] leading-snug font-medium tracking-tight">
+                ${escapeHtml(book.title)}
+              </h3>
+            </div>
+
+            <!-- Minimalist / Botanical Cover Art -->
+            <div class="z-10 my-auto flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              ${emblemMarkup}
+            </div>
+
+            <!-- Subtle Bottom Quick-Open Hint -->
+            <div class="z-10 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-75 transition-opacity font-medium">
+              Open Journal →
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderArchiveBookcase() {
+      const container = document.getElementById('bookcaseRowsContainer');
+      const totalBadge = document.getElementById('archiveTotalBadge');
+
+      const archiveBooks = books.filter(b => !b.pinned && matchesSearchAndTab(b));
+      totalBadge.textContent = `${archiveBooks.length} volume${archiveBooks.length === 1 ? '' : 's'}`;
+
+      // Split archive books across 3 bookcase shelves
+      const perShelf = Math.max(10, Math.ceil(archiveBooks.length / 3));
+      const shelves = [
+        archiveBooks.slice(0, perShelf),
+        archiveBooks.slice(perShelf, perShelf * 2),
+        archiveBooks.slice(perShelf * 2)
+      ];
+
+      container.innerHTML = shelves.map((shelfBooks, shelfIdx) => {
+        const spinesHtml = shelfBooks.map((book, bookIndex) => {
+          const palette = getPalette(book.colorId);
+          const heightPx = 136 + (book.heightOffset || 0);
+          const widthPx = book.widthPx || 32;
+
+          return `
+            <div
+              onclick="openJournalModal('${book.id}')"
+              onmouseenter="showSpineTooltip(event, '${book.id}')"
+              onmousemove="moveSpineTooltip(event)"
+              onmouseleave="hideSpineTooltip()"
+              class="book-spine archive-book cloth-weave shrink-0 px-1 py-3"
+              onkeydown="activateBook(event, '${book.id}')"
+              style="
+                background-color: ${palette.bg};
+                color: ${palette.text};
+                height: ${heightPx}px;
+                width: ${widthPx}px;
+                animation-delay: ${Math.min((shelfIdx * 10 + bookIndex) * 18, 520)}ms;
+              "
+              role="button"
+              tabindex="0"
+              aria-label="${escapeHtml(book.title)}">
+              <span class="font-serif text-[11px] tracking-wide font-medium truncate max-h-[112px]">
+                ${escapeHtml(book.title)}
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bookcase-shelf-row px-3 pt-4 pb-0 flex items-end gap-[3px] overflow-x-auto min-h-[154px]">
+            ${spinesHtml || `<p class="text-xs italic opacity-60 pb-4 px-2">No volumes on shelf ${shelfIdx + 1} matching filter.</p>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ========================================================================
+    // FLOATING TOOLTIP FOR VERTICAL SPINES
+    // ========================================================================
+    function showSpineTooltip(event, bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+
+      const palette = getPalette(book.colorId);
+      const tooltip = document.getElementById('spineTooltip');
+      document.getElementById('tooltipSwatch').style.backgroundColor = palette.bg;
+      document.getElementById('tooltipTitle').textContent = book.title;
+      document.getElementById('tooltipMeta').textContent = `${book.entries.length} ${book.entries.length === 1 ? 'entry' : 'entries'} • Updated ${book.updatedAt}`;
+      document.getElementById('tooltipSnippet').textContent = `"${book.entries[0]?.body.slice(0, 68) || 'Empty pages waiting for ink'}..."`;
+
+      tooltip.classList.remove('opacity-0');
+      moveSpineTooltip(event);
+    }
+
+    function moveSpineTooltip(event) {
+      const tooltip = document.getElementById('spineTooltip');
+      const offsetX = 16;
+      const offsetY = -74;
+      const left = Math.min(window.innerWidth - 245, event.clientX + offsetX);
+      const top = Math.max(12, event.clientY + offsetY);
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    function hideSpineTooltip() {
+      document.getElementById('spineTooltip').classList.add('opacity-0');
+    }
+
+    function activateBook(event, bookId) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openJournalModal(bookId);
+      }
+    }
+
+    function showModal(modal) {
+      const pendingClose = modal.dataset.closeTimeout;
+      if (pendingClose) window.clearTimeout(Number(pendingClose));
+      modal.classList.remove('modal-closing', 'hidden');
+      modal.classList.add('flex');
+      const panel = modal.querySelector('.animate-modal');
+      if (panel) {
+        panel.classList.remove('animate-modal');
+        void panel.offsetWidth;
+        panel.classList.add('animate-modal');
+      }
+    }
+
+    function hideModal(modal) {
+      modal.classList.add('modal-closing');
+      const timeout = window.setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex', 'modal-closing');
+        delete modal.dataset.closeTimeout;
+      }, 180);
+      modal.dataset.closeTimeout = String(timeout);
+    }
+
+    // ========================================================================
+    // JOURNAL READER & ENTRY EDITOR MODAL
+    // ========================================================================
+    function openJournalModal(bookId) {
+      hideSpineTooltip();
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+
+      activeBookId = bookId;
+      activeEntryIndex = 0;
+      playPageTurnSound();
+
+      const palette = getPalette(book.colorId);
+      document.getElementById('openBookFrame').style.borderColor = palette.border;
+      document.getElementById('modalBookSwatch').style.backgroundColor = palette.bg;
+      document.getElementById('modalBookTitle').textContent = book.title;
+
+      updateModalHeaderButtons(book);
+      renderModalEntryPage();
+
+      const modal = document.getElementById('journalModal');
+      showModal(modal);
+    }
+
+    function closeJournalModal() {
+      const modal = document.getElementById('journalModal');
+      if (!modal.classList.contains('hidden')) hideModal(modal);
+      activeBookId = null;
+    }
+
+    function updateModalHeaderButtons(book) {
+      const favBtn = document.getElementById('modalFavBtn');
+      favBtn.textContent = book.favorite ? '♥ Favorited' : '♡ Favorite';
+      favBtn.classList.toggle('text-rose-700', book.favorite);
+
+      const pinBtn = document.getElementById('modalPinBtn');
+      pinBtn.textContent = book.pinned ? '📌 On Top Shelf' : '📌 Pin to Top Shelf';
+    }
+
+    function renderModalEntryPage() {
+      const book = books.find(b => b.id === activeBookId);
+      if (!book) return;
+
+      const total = book.entries.length;
+      const entry = book.entries[activeEntryIndex] || {
+        date: 'November 18, 2026',
+        title: 'First Blank Page',
+        mood: '☀️ Peaceful',
+        body: 'This journal awaits its first story. Use the right-hand page to write your first entry.'
+      };
+
+      document.getElementById('entryDateDisplay').textContent = entry.date;
+      document.getElementById('entryTitleDisplay').textContent = entry.title;
+      document.getElementById('entryMoodDisplay').textContent = entry.mood;
+      document.getElementById('entryBodyDisplay').textContent = entry.body;
+
+      const page = document.getElementById('entryBodyDisplay');
+      page.classList.remove('page-turn');
+      void page.offsetWidth;
+      page.classList.add('page-turn');
+
+      document.getElementById('pageIndicator').textContent = `Page ${activeEntryIndex + 1} of ${Math.max(1, total)}`;
+      document.getElementById('prevPageBtn').disabled = activeEntryIndex <= 0;
+      document.getElementById('nextPageBtn').disabled = activeEntryIndex >= total - 1;
+
+      const dotsHtml = book.entries.map((_, i) => `
+        <span class="w-1.5 h-1.5 rounded-full transition-all ${i === activeEntryIndex ? 'bg-amber-800 w-3' : 'bg-stone-300'}"></span>
+      `).join('');
+      document.getElementById('pageDots').innerHTML = dotsHtml;
+    }
+
+    function changeEntryPage(delta) {
+      const book = books.find(b => b.id === activeBookId);
+      if (!book) return;
+      const next = activeEntryIndex + delta;
+      if (next >= 0 && next < book.entries.length) {
+        activeEntryIndex = next;
+        playPageTurnSound();
+        renderModalEntryPage();
+      }
+    }
+
+    function handleSaveEntry(event) {
+      event.preventDefault();
+      const book = books.find(b => b.id === activeBookId);
+      if (!book) return;
+
+      const titleVal = document.getElementById('newEntryTitle').value.trim();
+      const bodyVal = document.getElementById('newEntryBody').value.trim();
+      const moodVal = document.getElementById('newEntryMood').value;
+
+      if (!titleVal || !bodyVal) return;
+
+      book.entries.unshift({
+        date: 'November 18, 2026',
+        title: titleVal,
+        mood: moodVal,
+        body: bodyVal
+      });
+      book.updatedAt = 'Nov 18, 2026';
+
+      saveLibrary();
+      activeEntryIndex = 0;
+      renderModalEntryPage();
+      renderAll();
+      playPageTurnSound();
+
+      document.getElementById('newEntryTitle').value = '';
+      document.getElementById('newEntryBody').value = '';
+
+      const feedback = document.getElementById('saveFeedbackMsg');
+      feedback.classList.remove('opacity-0');
+      feedback.classList.remove('save-pulse');
+      void feedback.offsetWidth;
+      feedback.classList.add('save-pulse');
+      setTimeout(() => feedback.classList.add('opacity-0'), 2600);
+    }
+
+    function toggleCurrentBookFavorite() {
+      const book = books.find(b => b.id === activeBookId);
+      if (!book) return;
+      book.favorite = !book.favorite;
+      saveLibrary();
+      updateModalHeaderButtons(book);
+      renderAll();
+    }
+
+    function toggleCurrentBookPinned() {
+      const book = books.find(b => b.id === activeBookId);
+      if (!book) return;
+      book.pinned = !book.pinned;
+      saveLibrary();
+      updateModalHeaderButtons(book);
+      renderAll();
+    }
+
+    // ========================================================================
+    // ADD NEW BOOK MODAL ('+ ADD BOOK')
+    // ========================================================================
+    function openAddBookModal() {
+      renderAddBookSelectors();
+      const modal = document.getElementById('addBookModal');
+      showModal(modal);
+      document.getElementById('newBookTitle').focus();
+    }
+
+    function closeAddBookModal() {
+      const modal = document.getElementById('addBookModal');
+      if (!modal.classList.contains('hidden')) hideModal(modal);
+    }
+
+    function renderAddBookSelectors() {
+      const swatchContainer = document.getElementById('colorSwatches');
+      swatchContainer.innerHTML = CLOTH_PALETTE.slice(0, 6).map(c => `
+        <button type="button" onclick="selectSwatch('${c.id}')"
+                class="h-9 rounded-xl border-2 transition-transform ${selectedNewColorId === c.id ? 'scale-105 ring-2 ring-amber-800/40 border-stone-700' : 'border-transparent opacity-85 hover:opacity-100'}"
+                style="background-color: ${c.bg};"
+                title="${c.name}"></button>
+      `).join('');
+
+      const emblemContainer = document.getElementById('emblemSelector');
+      emblemContainer.innerHTML = Object.entries(COVER_EMBLEMS).map(([key, item]) => `
+        <button type="button" onclick="selectEmblem('${key}')"
+                class="py-2 px-1 rounded-xl border text-xs font-medium transition-all ${selectedNewEmblem === key ? 'border-amber-800 bg-amber-900/10 font-semibold' : 'opacity-70 hover:opacity-100'}"
+                style="border-color: ${selectedNewEmblem === key ? '#7A5C43' : 'var(--border-subtle)'};">
+          ${item.label}
+        </button>
+      `).join('');
+    }
+
+    function selectSwatch(id) {
+      selectedNewColorId = id;
+      renderAddBookSelectors();
+    }
+
+    function selectEmblem(key) {
+      selectedNewEmblem = key;
+      renderAddBookSelectors();
+    }
+
+    function handleCreateBook(event) {
+      event.preventDefault();
+      const title = document.getElementById('newBookTitle').value.trim();
+      if (!title) return;
+
+      const pinToHero = document.getElementById('pinToHeroCheck').checked;
+      const newBook = {
+        id: `custom-${Date.now()}`,
+        title,
+        colorId: selectedNewColorId,
+        emblem: selectedNewEmblem,
+        pinned: pinToHero,
+        favorite: false,
+        heightOffset: 2,
+        widthPx: 34,
+        updatedAt: 'Nov 18, 2026',
+        entries: [
+          {
+            date: 'November 18, 2026',
+            title: 'Opening the first page',
+            mood: '✨ Inspired',
+            body: `Fresh cream paper bound in cloth. This volume "${title}" begins today.`
+          }
+        ]
+      };
+
+      books.unshift(newBook);
+      saveLibrary();
+      renderAll();
+      closeAddBookModal();
+      document.getElementById('newBookTitle').value = '';
+      openJournalModal(newBook.id);
+    }
+
+    // ========================================================================
+    // NAVIGATION, SEARCH, AMBIENT LIGHTING & TONE.JS AUDIO
+    // ========================================================================
+    function setTheme(mode) {
+      document.body.classList.remove('theme-morning', 'theme-golden', 'theme-candle');
+      document.body.classList.add(`theme-${mode}`);
+
+      ['morning', 'golden', 'candle'].forEach(m => {
+        const btn = document.getElementById(`btn-theme-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.style.background = 'var(--pill-active-bg)';
+          btn.classList.remove('opacity-75');
+          btn.classList.add('shadow-sm');
+        } else {
+          btn.style.background = 'transparent';
+          btn.classList.add('opacity-75');
+          btn.classList.remove('shadow-sm');
+        }
+      });
+    }
+
+    function setNavTab(tab) {
+      currentFilterTab = tab;
+      ['all', 'recent', 'favorites'].forEach(t => {
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.style.background = 'var(--pill-active-bg)';
+          btn.classList.remove('opacity-75');
+          btn.classList.add('shadow-sm');
+        } else {
+          btn.style.background = 'transparent';
+          btn.classList.add('opacity-75');
+          btn.classList.remove('shadow-sm');
+        }
+      });
+
+      const banner = document.getElementById('viewContextBanner');
+      if (tab === 'all') {
+        banner.classList.add('hidden');
+      } else {
+        banner.classList.remove('hidden');
+        document.getElementById('viewBannerTitle').textContent =
+          tab === 'favorites' ? 'Favorited Volumes ♥' : 'Recent Reflections';
+        document.getElementById('viewBannerSubtitle').textContent =
+          tab === 'favorites'
+            ? 'Your most cherished cloth-bound journals gathered in one place.'
+            : 'Journals with your latest dated entries ready to revisit.';
+      }
+
+      renderAll();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', val.trim() === '');
+      }
+      renderAll();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      clearSearch();
+      setNavTab('all');
+    }
+
+    // Gentle Procedural Rain & Soft Page Rustle via Tone.js
+    async function toggleAmbientSound() {
+      const icon = document.getElementById('soundIcon');
+      const mobileIcon = document.getElementById('soundToggleMobile');
+      const btn = document.getElementById('soundToggleBtn');
+
+      try {
+        if (!isSoundPlaying) {
+          await Tone.start();
+          if (!rainNoise) {
+            rainFilter = new Tone.Filter(420, 'lowpass').toDestination();
+            rainNoise = new Tone.Noise('pink').connect(rainFilter);
+            rainNoise.volume.value = -24;
+          }
+          rainNoise.start();
+          isSoundPlaying = true;
+          if (icon) icon.textContent = '🌧️';
+          if (mobileIcon) mobileIcon.textContent = '🌧️';
+          if (btn) btn.style.background = 'var(--pill-active-bg)';
+        } else {
+          if (rainNoise) rainNoise.stop();
+          isSoundPlaying = false;
+          if (icon) icon.textContent = '🔇';
+          if (mobileIcon) mobileIcon.textContent = '🔇';
+          if (btn) btn.style.background = 'var(--pill-bg)';
+        }
+      } catch (e) {
+        console.warn('Audio context blocked until gesture', e);
+      }
+    }
+
+    function playPageTurnSound() {
+      if (!isSoundPlaying || typeof Tone === 'undefined') return;
+      try {
+        const filter = new Tone.Filter(1200, 'bandpass').toDestination();
+        const rustle = new Tone.NoiseSynth({
+          noise: { type: 'white' },
+          envelope: { attack: 0.02, decay: 0.14, sustain: 0, release: 0.05 }
+        }).connect(filter);
+        rustle.volume.value = -22;
+        rustle.triggerAttackRelease('16n');
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Close modals on Escape key or backdrop click
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeJournalModal();
+        closeAddBookModal();
+      }
+    });
+
+    document.getElementById('journalModal').addEventListener('click', e => {
+      if (e.target.id === 'journalModal') closeJournalModal();
+    });
+
+    document.getElementById('addBookModal').addEventListener('click', e => {
+      if (e.target.id === 'addBookModal') closeAddBookModal();
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initLibrary();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
