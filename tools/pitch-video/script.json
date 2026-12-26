@@ -1,0 +1,54 @@
+{
+    "scenes": [
+        {
+            "id": "hook",
+            "en": { "title": "The shop is full.\nThe bill should be quick.", "say": "Your shop is full, and everyone is waiting. The bill should be the quick part." },
+            "ta": { "title": "கடையில் கூட்டம்.\nபில் வேகமாக வேண்டும்.", "say": "கடையில் கூட்டம் இருக்கிறது, எல்லோரும் காத்திருக்கிறார்கள். பில் போடுவது வேகமாக முடிய வேண்டும்." }
+        },
+        {
+            "id": "brand",
+            "en": { "title": "Billing and stock,\nin one place", "say": "This is LedgerPop. Billing and stock for your shop, in one place." },
+            "ta": { "title": "பில்லிங்கும் ஸ்டாக்கும்\nஒரே இடத்தில்", "say": "இதோ, லெட்ஜர்பாப். உங்கள் கடையின் பில்லிங்கும் ஸ்டாக்கும், ஒரே இடத்தில்." }
+        },
+        {
+            "id": "bill",
+            "en": { "title": "Type or scan. It is on the bill.", "say": "Type a few letters, or scan the barcode, and the product is on the bill. The GST is worked out for you." },
+            "ta": { "title": "டைப் செய்யுங்கள், அல்லது ஸ்கேன் செய்யுங்கள்", "say": "பொருளின் பெயரில் சில எழுத்துகளை டைப் செய்யுங்கள், அல்லது பார்கோடை ஸ்கேன் செய்யுங்கள். பொருள் உடனே பில்லில் சேரும். ஜி எஸ் டியும் தானாகவே கணக்கிடப்படும்." }
+        },
+        {
+            "id": "pay",
+            "en": { "title": "Cash, UPI, card or split", "say": "Take cash, U P I or card, or split the payment. One press, and the invoice is ready to print." },
+            "ta": { "title": "கேஷ், UPI, கார்டு", "say": "பணத்தை கேஷாகவோ, கார்டிலோ, யுபிஐயிலோ வாங்கலாம். ஒரு பட்டனை அழுத்தினால் போதும், இன்வாய்ஸ் பிரிண்ட் செய்யத் தயாராகிவிடும்." }
+        },
+        {
+            "id": "offline",
+            "en": { "title": "No internet? Keep selling.", "say": "If the internet stops, keep selling. LedgerPop holds each sale safely, and sends it when the connection is back." },
+            "ta": { "title": "இன்டர்நெட் இல்லையா?\nவிற்பனை நிற்காது.", "say": "இன்டர்நெட் நின்றுவிட்டதா? கவலை வேண்டாம், விற்பனையைத் தொடருங்கள். லெட்ஜர்பாப் அதைச் சேமித்து வைத்து, இன்டர்நெட் வந்ததும் அனுப்பிவிடும்." }
+        },
+        {
+            "id": "stock",
+            "en": { "title": "Know what is running low", "say": "Every sale takes the stock down by itself. So you can see what is running low, before a customer asks for it." },
+            "ta": { "title": "எது தீரப் போகிறது என்று தெரியும்", "say": "ஒவ்வொரு விற்பனைக்கும் ஸ்டாக் தானாகவே குறையும். எது தீரப் போகிறது என்று, கஸ்டமர் கேட்பதற்கு முன்பே உங்களுக்குத் தெரியும்." }
+        },
+        {
+            "id": "labels",
+            "en": { "title": "Print your own barcode labels", "say": "Need barcode labels? Choose the products, and print them on your own printer." },
+            "ta": { "title": "பார்கோடு லேபிள்களும் இங்கேயே", "say": "பார்கோடு லேபிள்கள் வேண்டுமா? பொருட்களைத் தேர்ந்தெடுத்து, உங்கள் பிரிண்டரிலேயே பிரிண்ட் செய்யுங்கள்." }
+        },
+        {
+            "id": "customers",
+            "en": { "title": "See who owes you, and how much", "say": "Let the customers you know pay later. LedgerPop remembers who owes you, and how much." },
+            "ta": { "title": "யார் எவ்வளவு தர வேண்டும்?", "say": "தெரிந்த கஸ்டமர்கள் பிறகு பணம் தரலாம். யார் எவ்வளவு தர வேண்டும் என்பதை, லெட்ஜர்பாப் நினைவில் வைத்திருக்கும்." }
+        },
+        {
+            "id": "anywhere",
+            "en": { "title": "Computer, tablet or phone.\nEnglish or Tamil.", "say": "It works on your computer, your tablet and your phone. In English, and in Tamil." },
+            "ta": { "title": "கம்ப்யூட்டர், டேப்லெட், போன்.\nதமிழிலும் ஆங்கிலத்திலும்.", "say": "கம்ப்யூட்டர், டேப்லெட், போன், எல்லாவற்றிலும் வேலை செய்யும். தமிழிலும், ஆங்கிலத்திலும்." }
+        },
+        {
+            "id": "close",
+            "en": { "title": "Quick bills. Correct stock.", "say": "LedgerPop. Quick bills, and correct stock. Ask us for a demo.", "ask": "Ask us for a demo" },
+            "ta": { "title": "வேகமான பில். சரியான ஸ்டாக்.", "say": "லெட்ஜர்பாப். வேகமான பில், சரியான ஸ்டாக். டெமோ பார்க்க, எங்களைக் கேளுங்கள்.", "ask": "டெமோ பார்க்க எங்களைக் கேளுங்கள்" }
+        }
+    ]
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>LedgerPop pitch video</title>
+        <style>
+            * { box-sizing: border-box; margin: 0; }
+            :root {
+                --plate: #3d2638;
+                --accent: #762f64;
+                --soft: #f5e5f0;
+                --page: #f5f3f5;
+                --ink: #1b151a;
+            }
+            body {
+                width: 1920px;
+                height: 1080px;
+                overflow: hidden;
+                position: relative;
+                background: var(--plate);
+                color: var(--ink);
+                font-family: 'Segoe UI Variable Display', 'Segoe UI', 'Nirmala UI', sans-serif;
+            }
+            :lang(ta) { font-family: 'Nirmala UI', sans-serif; }
+            .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+            .dark { background: var(--plate); color: #fff; }
+            .light { background: var(--page); }
+            h2 { white-space: pre-line; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; }
+            :lang(ta) h2 { letter-spacing: 0; line-height: 1.35; font-weight: 700; }
+
+            /* The app in its window. */
+            .app h2 { position: absolute; left: 192px; right: 192px; top: 0; height: 190px; display: flex; align-items: center; font-size: 66px; }
+            :lang(ta) .app h2 { font-size: 52px; }
+            .app h2.two { font-size: 54px; line-height: 1.15; }
+            :lang(ta) .app h2.two { font-size: 46px; line-height: 1.35; }
+            .window { position: absolute; left: 192px; top: 190px; width: 1536px; height: 864px; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px #3d263826, 0 30px 70px -20px #3d263866; }
+            .camera { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
+            .camera img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+            .pointer { position: absolute; left: 0; top: 0; width: 44px; height: 44px; filter: drop-shadow(0 3px 4px #0006); }
+            .ring { position: absolute; left: 0; top: 0; width: 90px; height: 90px; margin: -45px; border-radius: 50%; border: 5px solid var(--accent); opacity: 0; }
+
+            /* The opening. */
+            #hook h2 { position: absolute; left: 150px; top: 0; bottom: 0; width: 1090px; align-content: center; font-size: 88px; }
+            :lang(ta) #hook h2 { font-size: 72px; }
+            .receipt { position: absolute; left: 1250px; top: 0; width: 470px; padding: 70px 44px 60px; background: #fff; color: #000; font: 500 25px/1.5 Consolas, monospace; border-radius: 0 0 6px 6px; }
+            .receipt p { display: flex; justify-content: space-between; opacity: 0; }
+            .receipt .middle { justify-content: center; font-weight: 700; font-size: 31px; }
+            .receipt .rule { border-top: 2px dashed #000; margin: 20px 0; }
+            .receipt .total { font-size: 36px; font-weight: 700; }
+
+            .logo { display: flex; align-items: center; justify-content: center; gap: 36px; font: 650 128px/1 'Segoe UI Variable Display', 'Segoe UI', sans-serif; letter-spacing: -0.035em; }
+            .logo span { width: 150px; height: 150px; border-radius: 34px; display: grid; place-items: center; background: #fff; color: var(--plate); }
+            .centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; text-align: center; }
+            .centre h2 { font-size: 64px; font-weight: 500; color: #f5e5f0; }
+            :lang(ta) .centre h2 { font-size: 54px; }
+            .ask { font-size: 44px; font-weight: 600; color: var(--plate); background: #f5e5f0; padding: 18px 44px 22px; border-radius: 16px; }
+
+            /* Three sizes of screen. */
+            #anywhere h2 { position: absolute; left: 120px; top: 70px; font-size: 70px; }
+            :lang(ta) #anywhere h2 { font-size: 56px; }
+            .device { position: absolute; overflow: hidden; background: #1b151a; border: 14px solid #1b151a; box-shadow: 0 34px 70px -20px #3d263899; }
+            .device img { position: absolute; inset: 0; width: 100%; height: 100%; }
+            .laptop { left: 120px; top: 330px; width: 1068px; height: 678px; border-radius: 24px; }
+            .tablet { left: 1010px; top: 300px; width: 528px; height: 694px; border-radius: 34px; }
+            .phone { left: 1450px; top: 190px; width: 358px; height: 744px; border-radius: 54px; }
+        </style>
+    </head>
+    <body>
+        <script src="out/film/shots.js"></script>
+        <script src="stage.js"></script>
+    </body>
+</html>
