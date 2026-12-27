@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontend study plan</title>
+<meta name="claude:search" content="A frontend study plan and work plan for a beginner: Git, HTML and CSS, JavaScript, React, then a portfolio. It opens with IT domains, their languages and the shared process, to help choose one. The reader follows the stages in order, opens design and API links, and ticks off tasks. The path is drawn as a Git branch graph on cobalt blue. Also a learning roadmap or checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10142a,#eceffc);--soft:light-dark(#4c5373,#a9b1d1);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#cfd8fb,#2b3558);--blue:light-dark(#1240e0,#9db2ff);--hero:light-dark(#1240e0,#152f9e);--hot:#ff7a5c;--card:light-dark(#fff,#0f1427)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,52px);font-weight:700}h2{font-size:clamp(30px,3.6vw,40px);font-weight:600}h3{font-size:21px;font-weight:600}
+p,ul,ol{margin:0}a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.hero{background:var(--hero);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{max-width:44ch;margin-top:16px;font-size:17px}
+.next{display:block;margin-top:28px;background:#fff;color:#10142a;padding:16px 20px;border-radius:10px;text-decoration:none}
+.next small{display:block;font-size:14px;color:#4c5373}.next b{font:600 20px/1.25 "Space Grotesk",sans-serif}
+.bar{height:10px;border-radius:9px;background:#ffffff38;margin-top:24px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--hot);transition:width .3s}
+.count{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:4px;font-size:15px}
+.count button{min-height:44px;background:none;border:0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.hero .saved{font-size:14px;margin-top:4px}
+.graph{list-style:none;padding:0}
+.graph a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;color:#fff;text-decoration:none;height:88px}
+.graph a:hover b{text-decoration:underline}
+.graph svg{width:84px;height:88px;display:block;overflow:visible}.graph path{fill:none;stroke:#ffffff80;stroke-width:4}.graph circle{fill:var(--hero);stroke:#fff;stroke-width:4}
+.graph .done circle{fill:#fff}.graph .done path{stroke:#fff}.graph .now .dot{fill:var(--hot)}
+.graph b{display:block;font:600 21px/1.2 "Space Grotesk",sans-serif}.graph span{font-size:14px;line-height:1.35;display:block;margin-top:3px}.graph em{font-style:normal;font-size:15px;font-variant-numeric:tabular-nums}
+nav{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav div{display:flex;gap:26px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;line-height:52px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}nav a:hover{color:var(--blue)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:28px;padding:0;list-style:none}
+.rules b{display:block;font:600 18px/1.3 "Space Grotesk",sans-serif;margin-bottom:4px}.rules li{color:var(--soft)}.rules b{color:var(--ink)}
+.zone{background:var(--zone)}
+.stage .in{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}
+.stage header p{color:var(--soft);margin-top:12px}.stage header strong{display:block;margin-top:14px;color:var(--blue);font-weight:600}
+@media(min-width:901px){.stage header{position:sticky;top:84px;align-self:start}}
+.body{display:grid;gap:34px}.body h3{margin-bottom:12px}.body h3+p{color:var(--soft);max-width:68ch;margin:-4px 0 12px}
+label{cursor:pointer}
+input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--blue);border-radius:6px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+input:checked{background:var(--blue)}input:checked::after{content:"";width:6px;height:12px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tick{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);min-height:46px}.tick span span{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:500}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:14px}
+.p>label{display:flex;gap:14px;align-items:flex-start;font:600 21px/1.2 "Space Grotesk",sans-serif}
+.p>div{padding-left:38px;display:grid;gap:10px;margin-top:8px}.p ul{padding-left:20px}.meta{color:var(--soft)}
+.p .go{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--hero);color:#fff;text-decoration:none;font-weight:500}
+.strong{border-top:1px solid var(--line);padding-top:10px}
+.steps{padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:30px;height:30px;border-radius:50%;background:var(--hero);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:10px;bottom:-6px;width:4px;background:var(--line)}
+code{font-size:.93em;background:var(--zone);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}.zone code{background:var(--card)}
+.list{padding-left:20px;display:grid;gap:6px}
+footer{background:var(--hero);color:#fff}footer p{max-width:60ch;margin-top:12px}
+.dom.two{margin-top:0}.two th:first-child{width:32%}.dom tbody th{white-space:nowrap}.rules.four{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:20px}
+.flow li{position:relative;padding:32px 10px 0 0;font-weight:600;line-height:1.3}.flow li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--hero);z-index:1}.flow li:last-child::before{background:var(--hot)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:10px;right:-10px;top:8px;height:4px;background:var(--line)}
+.lead{color:var(--soft);margin-top:12px;max-width:68ch}
+.dom{width:100%;border-collapse:collapse;margin-top:24px;text-align:left}.dom th,.dom td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.dom thead th{color:var(--soft);font-weight:500;font-size:15px}.dom tbody th{font:600 18px/1.4 "Space Grotesk",sans-serif}.dom td span{display:none}
+.dom .here>*{background:var(--hero);color:#fff;border:0}.dom small{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:6px;background:#fff;color:#1240e0;font:500 13px/1.5 Inter,sans-serif}
+.tip{margin-top:28px;padding:22px 24px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.tip p{margin-top:8px;max-width:68ch}
+@media(max-width:680px){.two th:first-child{width:auto}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:0 0 20px 34px}.flow li:not(:last-child)::after{left:8px;right:auto;top:10px;bottom:-10px;height:auto;width:4px}.dom thead{display:none}.dom,.dom tbody,.dom tr,.dom th,.dom td{display:block}.dom tr{padding:14px 0;border-bottom:1px solid var(--line)}.dom th,.dom td{padding:2px 0;border:0}.dom td span{display:block;font-size:14px;color:var(--soft);margin-top:6px}.dom .here{background:var(--hero);padding:14px 16px;border-radius:10px}.dom .here td span{color:#fff}}
+@media(max-width:900px){.stage .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.p>div{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="band hero"><div class="in">
+<div><h1>Frontend study plan</h1>
+<p>Start with Git, build real designs, and finish with a portfolio of your own. Follow the path in order and tick things off as you go.</p>
+<a class="next" id="next" href="#git"><small>Next up</small><b>What is Git</b></a>
+<div class="bar"><i id="fill"></i></div>
+<div class="count"><span id="count" aria-live="polite"></span><button id="clear" type="button">Clear my ticks</button></div>
+<p class="saved">Your ticks are saved only in this browser, on this device.</p></div>
+<ol class="graph" id="graph"></ol>
+</div></div>
+<nav aria-label="Sections"><div><a href="#domains">Domains</a><a href="#same-different">Languages</a><a href="#learn">How to learn</a><a href="#git">Git</a><a href="#html-css">HTML and CSS</a><a href="#javascript">JavaScript</a><a href="#react">React</a><a href="#portfolio">Portfolio</a></div></nav>
+<main>
+<section class="band" id="domains"><div class="in"><h2>Which domain is for you?</h2>
+<p class="lead">IT has many domains. This plan follows frontend, but have a look at the others too.</p>
+<table class="dom"><thead><tr><th scope="col">Domain</th><th scope="col">What you do</th><th scope="col">May suit you if you like</th></tr></thead><tbody>
+<tr class=here><th scope="row">Frontend<small>This plan</small></th><td><span>What you do</span>Build what users see and use</td><td><span>May suit you if you like</span>Design and visible results</td></tr>
+<tr><th scope="row">Backend</th><td><span>What you do</span>Build the logic, APIs and databases behind apps</td><td><span>May suit you if you like</span>Logic and problem solving</td></tr>
+<tr><th scope="row">Mobile</th><td><span>What you do</span>Build the frontend of phone apps. The backend works the same as for websites. After React, you can try React Native.</td><td><span>May suit you if you like</span>Making apps for Android or iPhone</td></tr>
+<tr><th scope="row">Desktop software</th><td><span>What you do</span>Build programs you install on a computer, such as VS Code or Photoshop</td><td><span>May suit you if you like</span>Building tools people use on their computers</td></tr>
+<tr><th scope="row">Game development</th><td><span>What you do</span>Build games with engines such as Unity, Unreal or Godot</td><td><span>May suit you if you like</span>Games, graphics and some maths</td></tr>
+<tr><th scope="row">UI/UX design</th><td><span>What you do</span>Plan how a product looks and works</td><td><span>May suit you if you like</span>Creativity and understanding people</td></tr>
+<tr><th scope="row">Testing (QA)</th><td><span>What you do</span>Find problems before users do</td><td><span>May suit you if you like</span>Details and breaking things</td></tr>
+<tr><th scope="row">Data and AI</th><td><span>What you do</span>Find patterns in data, build AI models</td><td><span>May suit you if you like</span>Maths and statistics</td></tr>
+<tr><th scope="row">Cloud and DevOps</th><td><span>What you do</span>Run servers and automate releases</td><td><span>May suit you if you like</span>Systems and automation</td></tr>
+<tr><th scope="row">Cybersecurity</th><td><span>What you do</span>Protect systems from attacks</td><td><span>May suit you if you like</span>Investigating how things work</td></tr>
+</tbody></table>
+<div class="tip"><h3>Not sure yet?</h3><p>Try the HTML, CSS and JavaScript stages first, then decide whether to continue or switch. Git, basic programming and reading docs also help in most of the other domains.</p></div>
+</div></section>
+<section class="band zone" id="same-different"><div class="in body"><h2>Different languages, same process</h2>
+<div><h3>The languages change with what you build</h3>
+<table class="dom two"><thead><tr><th scope="col">What you build</th><th scope="col">Common languages</th></tr></thead><tbody>
+<tr><th scope="row">Web frontend</th><td>HTML, CSS, JavaScript, TypeScript</td></tr>
+<tr><th scope="row">Backend</th><td>JavaScript (Node.js), Python, Java, C#, Go</td></tr>
+<tr><th scope="row">Mobile apps</th><td>Kotlin, Swift, Dart, JavaScript (React Native)</td></tr>
+<tr><th scope="row">Desktop software</th><td>C#, C++, Java, JavaScript (Electron)</td></tr>
+<tr><th scope="row">Games</th><td>C#, C++</td></tr>
+<tr><th scope="row">Data and AI</th><td>Python, SQL</td></tr>
+</tbody></table>
+<p class="lead">Most programming languages share the same basics: variables, conditions, loops, functions and data structures. After you learn one well, the next is much easier. HTML and CSS are the exception, because they describe a page's structure and look, not logic.</p></div>
+<div><h3>The process stays more or less the same</h3><ol class="flow"><li>Understand the need</li><li>Plan</li><li>Design</li><li>Build</li><li>Test</li><li>Release</li><li>Improve</li></ol></div>
+<div><h3>Design has different types too</h3><ul class="rules four"><li><b>UI design</b>How screens look</li><li><b>UX design</b>How easy and clear a product is to use</li><li><b>Graphic design</b>Logos, posters, social media posts</li><li><b>Motion design</b>Animations and videos</li><li><b>3D design</b>3D models and animation for games, films and products</li></ul>
+<p class="lead">Designers mostly use tools such as Figma, Photoshop, Illustrator, After Effects or Blender (for 3D), and don't need to code.</p></div>
+</div></section>
+<section class="band" id="learn"><div class="in"><h2>How to learn everything here</h2>
+<ul class="rules">
+<li><b>Do it yourself</b>Ask questions on Google, research, and apply what people suggest.</li>
+<li><b>Ask small, specific questions</b>For example, "How do I give a gap between these?"</li>
+<li><b>Ask AI, but don't let it do the work</b>Don't copy and paste anything without reading it and understanding what it does.</li>
+<li><b>Be able to explain it</b>If you can't explain a line of code in your own words, don't keep it.</li>
+<li><b>Plan first, then build</b>For most projects, write down the sections or features, the order you'll build them in, and what you need to research.</li>
+<li><b>Ask "What more can I do in this?"</b>Finish the planned version first, then add your own ideas.</li>
+</ul></div></section>
+<div id="stages"></div>
+</main>
+<footer class="band"><div class="in"><h2>Keep improving</h2><p>Your portfolio is never really finished. Research best practices, apply them, and update it as you learn more. Backend comes later.</p><p>Your ticks are saved only in this browser, on this device.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const tick=(id,t,d='')=>`<label class="tick"><input type="checkbox" id="${id}" data-t="${t.replace(/<[^>]+>/g,'')}"><span><b>${t}</b>${d?` <span>${d}</span>`:''}</span></label>`;
+const chips=(pre,a)=>`<div class="chips">${a.map(x=>`<label><input type="checkbox" id="${pre}-${x.toLowerCase().replace(/[^a-z]+/g,'-')}" data-t="${x}">${x}</label>`).join('')}</div>`;
+const proj=o=>`<article class="p"><label><input type="checkbox" id="${o.id}" data-t="${o.t}">${o.t}</label><div>${o.m?`<p class="meta">${o.m}</p>`:''}${o.s?`<ul>${o.s.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${o.u?`<a class="go" href="${o.u}" target="_blank" rel="noopener">${o.l}</a>`:''}<p class="strong"><b>Makes you strong in:</b> ${o.g}</p></div></article>`;
+const part=(h,b,p='')=>`<div><h3>${h}</h3>${p?`<p>${p}</p>`:''}${b}</div>`;
+const w3=(p,t)=>`<a href="https://www.w3schools.com/${p}" target="_blank" rel="noopener">${t}</a>`;
+const fig='https://www.figma.com/design/';
+const S=[
+{id:'git',n:'Git',s:'Commands, branches, pull requests',i:'Every project in this plan uses Git, so learn it first.',b:
+ part('Learn the basics',tick('git-what','What is Git'))+
+ part('Commands to learn',chips('cmd',['clone','status','add','commit','push','pull','branch','switch','merge']))+
+ part('Do this for every project',`<ol class="steps">${[
+ 'Create a separate Git repository for each project.',
+ "Create a <code>developer</code> branch, and don't work directly on <code>main</code>.",
+ 'For each section or feature, create a new branch from <code>developer</code>, such as <code>header</code>, <code>hero</code> or <code>footer</code>.',
+ 'Commit every new change with a clear message, such as "Add hero section layout".',
+ 'When the section is done, push the branch and create a pull request into <code>developer</code>.',
+ 'Get the pull request reviewed before you merge it.',
+ 'When the whole project is finished, create a pull request from <code>developer</code> into <code>main</code>.',
+ 'Host the site from <code>main</code> on Netlify or Vercel. Your portfolio has its own hosting steps.'].map(x=>`<li>${x}</li>`).join('')}</ol>`)},
+{id:'html-css',n:'HTML and CSS',s:'Three designs from Figma',i:'Build real designs with HTML and CSS only. No JavaScript yet.',b:
+ part('Learn the basics',tick('w3-html','HTML',`on ${w3('html/','W3Schools')}`)+tick('w3-css','CSS',`on ${w3('css/','W3Schools')}`))+
+ part('Learn Figma while you build',tick('fig-space','Spacing','padding, margin, and the gap between elements')+tick('fig-size','Size','width and height')+tick('fig-text','Text','font, size, weight and line height')+tick('fig-style','Styles','colours, borders, corner radius and shadows')+tick('fig-assets','Assets','how to export images and icons'),"Don't guess values by eye. Learn how to check these in the design, then use them in your CSS.")+
+ part('Match the design',`<ul class="list"><li>Your page should be as close to pixel perfect as possible.</li><li>Before you create a pull request, compare your page with the design side by side, and fix differences in spacing, size, text and colours.</li><li>Compare at the same width as the Figma frame. At other widths, the page should still look good and not break.</li><li>Use a browser extension such as PerfectPixel to place the design image over your page and see the differences.</li></ul>`,'This applies to everything you build from Figma.')+
+ part('Build these in order',[
+ {id:'p-design2',t:'Business landing page',m:'1 page, desktop only. Use CSS only.',u:fig+'eXaYiBT673RZFVY09QYGP2/cghjgvhjg?node-id=0-328&t=1IOBzKVhYlpS3QBE-1',l:'Open the design',g:'HTML structure, basic layout, positioning overlapping shapes'},
+ {id:'p-ecom',t:'Ecommerce marketing website',m:'1 long page in desktop, tablet and mobile. Use CSS only.',u:fig+'bKcSPYaOGt6CrIOPWOb6Gi/Ecommerce-Marketing-website--Community-?node-id=0-1&t=px8kS1rgmRBBIjTf-1',l:'Open the design',g:'responsive design for desktop, tablet and mobile'},
+ {id:'p-agency',t:'Agency website',m:'9 pages. Use CSS and Tailwind.',u:fig+'NW4jlvZmt9lWGoPcoioR3h/Agency-website-Template--Community-?node-id=0-1&t=iOwMEWmlH4MxyT4I-1',l:'Open the design',g:'building many pages, reusing styles, Tailwind'}].map(proj).join(''))},
+{id:'javascript',n:'JavaScript',s:'Interactions, to-do app, image gallery',i:'Learn each topic, and try it out yourself before you move on.',b:
+ part('Learn the basics',chips('js',['Variables','Functions','Arrays and objects','map and filter','DOM and events','fetch with async/await']),`Use ${w3('js/','W3Schools')}.`)+
+ part('Build these in order',[
+ {id:'p-inter',t:'Small interactions',m:'Add them to the pages you already built, such as a mobile menu, an image slider or form validation.',g:'DOM and events'},
+ {id:'p-todo',t:'To-do app',g:'arrays, objects, and adding, updating and removing data'},
+ {id:'p-gallery',t:'Image gallery app',m:'Uses the Pixabay API.',s:['Create a free account to get your API key.','Read the docs page to learn how to send requests and what the usage rules are.','Fetch images and show them in a grid.','Add a search box.','Keep this repository private, because your API key is in the code.'],u:'https://pixabay.com/api/docs/',l:'Open the Pixabay docs',g:'working with an API, reading docs, <code>fetch</code>'}].map(proj).join(''))},
+{id:'react',n:'React',s:'10-page site, gallery, movie search',i:'Research first, then build the most complex design in the plan.',b:
+ part('Research before you build',tick('r-how','How to implement the design in React')+tick('r-best','Best practices')+tick('r-comp','Components and how to split code')+tick('r-routes','Routes'))+
+ part('Build these in order',[
+ {id:'p-webflow',t:'Webflow agency template',m:'10 pages, the most complex design. Match it as closely as you did in the HTML and CSS projects.',u:fig+'G6T1ZUXQrKVajVvBeJsHD7/Client-First-Template-9---Webflow-Agency--Community-?node-id=0-1&t=ojG1OFeCH4etpaCM-1',l:'Open the design',g:'components, splitting code, routes'},
+ {id:'p-gallery-react',t:'Image gallery app in React',m:'Rebuild your Pixabay gallery. Keep this repository private too.',g:'state, and seeing how React differs from plain JavaScript'},
+ {id:'p-movie',t:'Movie search app',m:'Uses the TMDB API.',s:['Create a free account to get your API key.','Read the getting started page to learn how to send requests.','Search movies by name and show the results.','Keep this repository private too.'],u:'https://developer.themoviedb.org/docs/getting-started',l:'Open the TMDB docs',g:'using a new API with less help'}].map(proj).join(''))},
+{id:'portfolio',n:'Your portfolio',s:'The final project, a must do',i:'Build a website about yourself. It helps you understand yourself better, shows your talents and skills, and makes you a stronger developer.',b:
+ part('What to include',`<ul class="list"><li>About you</li><li>Your skills</li><li>Your projects, each with a live link, a screenshot and a short "what I learned"</li><li>Your goals</li><li>Contact, such as your email or LinkedIn</li></ul>`)+
+ part('Write an implementation plan',tick('f-pages','Pages and sections:','list what the site will have, and what goes in each one.')+tick('f-design','Design:','make the layout for desktop and mobile. Learn Figma basics on YouTube and design it yourself, get ideas from AI and make it in Figma, or design it with AI and focus on developing it. Write the code yourself.')+tick('f-comp','Components:',"list the parts you'll reuse, such as the header, buttons and project cards.")+tick('f-routes','Routes:','decide which pages need their own URL.')+tick('f-content','Content and assets:','collect your text, project links, screenshots and images.')+tick('f-research','Research:',"note anything you don't know how to build yet.")+tick('f-order','Build order:','split the work into small tasks, with one branch and one pull request for each.'),'Picture the finished site before you write any code. Update the plan if something changes.')+
+ part('Build it',proj({id:'p-portfolio',t:'Portfolio website',m:'Next.js is a good choice. It is built on React, so what you learned still applies. You can also use plain React.',s:['It can send ready-made HTML pages, which helps with SEO and makes the first load faster.','It has built-in support for page titles, descriptions and image optimisation.',"Routes come from your folder structure, so you don't need a separate routing library."],g:'planning, design, Next.js, SEO, hosting and domains, and improving something of your own over time'}))+
+ part('SEO and images',tick('seo-what','What SEO is and why it matters')+tick('seo-title','Page title and description')+tick('seo-head','Headings')+tick('seo-alt','Image alt text')+tick('seo-link','Link preview image','what people see when you share your link')+tick('seo-map','Sitemap')+tick('seo-light','Lighthouse score','check it in Chrome')+tick('cdn','What a CDN is and why websites use one'),'Research each one, then see how you can implement it in your portfolio.')+
+ part('Hosting and domain',tick('h-host','Host your portfolio','on <a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a> or <a href="https://www.cloudflare.com/products/pages/" target="_blank" rel="noopener">Cloudflare Pages</a>. Vercel makes Next.js, so it is the easiest place for a Next.js site. Cloudflare Pages works well for a static site, but some Next.js features need extra setup there.')+tick('h-domain','Choose a domain','Use the free one from your hosting site, such as <code>yourname.vercel.app</code> or <code>yourname.pages.dev</code>, or buy your own from a site such as <a href="https://www.godaddy.com/" target="_blank" rel="noopener">GoDaddy</a>.')+`<ul class="list" style="margin-top:16px"><li>You pay for a custom domain every year. The renewal price is often higher than the first-year price, so check it before you buy.</li><li>If you buy one, research DNS, nameservers, A and CNAME records, and HTTPS.</li></ul>`,'This teaches you basic hosting, and basic domain configuration if you buy a custom domain.')}
+];
+$('stages').innerHTML=S.map((s,i)=>`<section class="band stage ${i%2?'':'zone'}" id="${s.id}"><div class="in"><header><h2>${s.n}</h2><p>${s.i}</p><strong id="c-${s.id}"></strong></header><div class="body">${s.b}</div></div></section>`).join('');
+const first=i=>i===0?44:0,last=i=>i===S.length-1?44:88;
+$('graph').innerHTML=S.map((s,i)=>`<li id="g-${s.id}"><a href="#${s.id}"><svg viewBox="0 0 84 88" aria-hidden="true"><path d="M16 ${first(i)}V${last(i)}"/>${i<S.length-1?`<path d="M16 44C16 66 58 50 58 70V${88}"/>`:''}${i?`<path d="M58 0V18C58 38 16 24 16 44"/>`:''}<circle class="dot" cx="16" cy="44" r="10"/></svg><div><b>${s.n}</b><span>${s.s}</span></div><em></em></a></li>`).join('');
+const boxes=[...document.querySelectorAll('input[type=checkbox]')],KEY='frontend-study-plan';
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+boxes.forEach(b=>b.checked=saved.includes(b.id));
+function draw(){
+ const done=boxes.filter(b=>b.checked).length,nx=boxes.find(b=>!b.checked),cur=nx&&nx.closest('section').id;
+ $('fill').style.width=done/boxes.length*100+'%';
+ $('count').textContent=`${done} of ${boxes.length} done`;
+ $('next').innerHTML=nx?`<small>Next up in ${S.find(s=>s.id===cur).n}</small><b></b>`:'<small>All done</small><b>Now keep improving your portfolio</b>';
+ if(nx)$('next').querySelector('b').textContent=(nx.id.startsWith("cmd-")?"git ":"")+nx.dataset.t.replace(/:$/,'');
+ $('next').href='#'+(nx?nx.id:'portfolio');
+ for(const s of S){const a=boxes.filter(b=>b.closest('section').id===s.id),d=a.filter(b=>b.checked).length,g=$('g-'+s.id);
+  $('c-'+s.id).textContent=`${d} of ${a.length} done`;g.querySelector('em').textContent=`${d}/${a.length}`;
+  g.className=d===a.length?'done':s.id===cur?'now':''}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.id)))}catch{}draw()}
+document.addEventListener('change',save);
+let armed=0;
+$('clear').onclick=e=>{if(!armed){armed=1;e.target.textContent='Press again to clear all';setTimeout(()=>{armed=0;e.target.textContent='Clear my ticks'},4000);return}
+ armed=0;e.target.textContent='Clear my ticks';boxes.forEach(b=>b.checked=false);save()};
+draw();
+}
+</script></body></html>

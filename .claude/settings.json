@@ -12,7 +12,17 @@
       "Read(/products/ledgerpop/apps/web/dist/**)",
       "Read(/products/sagiservices-static/node_modules/**)",
       "Read(/products/sagiservices-static/.astro/**)",
-      "Read(/products/sagiservices-static/build/**)"
+      "Read(/products/sagiservices-static/build/**)",
+      "Read(/**/.env)",
+      "Edit(/**/.env)",
+      "Read(/**/.env.local)",
+      "Edit(/**/.env.local)",
+      "Read(/**/.env.*.local)",
+      "Edit(/**/.env.*.local)",
+      "Read(/**/.env.development)",
+      "Edit(/**/.env.development)",
+      "Read(/**/.env.production)",
+      "Edit(/**/.env.production)"
     ]
   }
 }
