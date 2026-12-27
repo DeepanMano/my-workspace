@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/node_modules/**)",
+      "Read(/dist/**)",
+      "Read(/.pnpm-store/**)",
+      "Read(/products/dear-diary/node_modules/**)",
+      "Read(/products/dear-diary/.next/**)",
+      "Read(/products/dear-diary/test-results/**)",
+      "Read(/products/ledgerpop/node_modules/**)",
+      "Read(/products/ledgerpop/apps/web/node_modules/**)",
+      "Read(/products/ledgerpop/apps/web/dist/**)",
+      "Read(/products/sagiservices-static/node_modules/**)",
+      "Read(/products/sagiservices-static/.astro/**)",
+      "Read(/products/sagiservices-static/build/**)"
+    ]
+  }
+}
