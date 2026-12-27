@@ -1,6 +1,6 @@
 # Lesson voices
 
-Turns the words of the in-app lessons of Nexora into speech, in English and Tamil. It runs on a developer's computer only. The app plays the finished MP3 files, so the server needs none of this.
+Turns the words of the in-app lessons of LedgerPop into speech, in English and Tamil. It runs on a developer's computer only. The app plays the finished MP3 files, so the server needs none of this.
 
 | Language | Voice | Licence |
 |---|---|---|

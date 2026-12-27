@@ -1,5 +1,5 @@
 """
-Speaks the lessons of the Nexora web app.
+Speaks the lessons of the LedgerPop web app.
 
     speak.py                          every lesson whose words changed
     speak.py --only make-a-sale       one lesson
@@ -25,8 +25,8 @@ import torch
 
 from voices import HERE, REFERENCE, SAMPLE_RATE, VOICES
 
-NEXORA = HERE.parents[1] / "products" / "nexora"
-LESSONS = NEXORA / "apps" / "web" / "src" / "learn" / "lessons"
+LEDGERPOP = HERE.parents[1] / "products" / "nexora"
+LESSONS = LEDGERPOP / "apps" / "web" / "src" / "learn" / "lessons"
 GAP_SECONDS = 0.35
 
 

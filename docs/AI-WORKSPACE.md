@@ -14,9 +14,9 @@ Inspect the existing implementation before proposing an abstraction. State assum
 
 ## Product boundaries
 
-Nexora is frontend-only. Dear Diary is client-first. Keep their runtimes independent. Share conventions or small packages only when doing so reduces duplication and preserves product independence.
+LedgerPop has a React frontend and a local Go API backed by PostgreSQL. Dear Diary is client-first. Keep their runtimes independent. Share conventions or small packages only when doing so reduces duplication and preserves product independence.
 
-NestJS and PostgreSQL are deferred. Update the relevant product brief before introducing backend services, database migrations, authentication servers, or provider-specific cloud infrastructure.
+Update the relevant product brief before introducing backend services, database migrations, authentication servers, or provider-specific cloud infrastructure.
 
 ## Definition of done
 

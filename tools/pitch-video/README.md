@@ -1,6 +1,6 @@
 # Pitch video
 
-Makes the one-minute LedgerPop (Nexora) video for shop owners, in English and Tamil. It films the real app in its practice shop, so every name, number and product in it is invented.
+Makes the one-minute LedgerPop video for shop owners, in English and Tamil. It films the real app in its practice shop, so every name, number and product in it is invented.
 
 | File | Use |
 | --- | --- |

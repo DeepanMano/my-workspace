@@ -8,7 +8,7 @@ Each product has its own Git repository under `products/`. The parent repository
 
 | Product | Current scope | Local documentation |
 | --- | --- | --- |
-| Universal Billing & Inventory (Nexora) | Frontend billing and inventory workflows using React 19, Vite, and TypeScript | [Product brief](products/nexora/README.md) |
+| Universal Billing & Inventory (LedgerPop) | Frontend billing and inventory workflows using React 19, Vite, and TypeScript | [Product brief](products/nexora/README.md) |
 | Dear Diary | Client-first Next.js bookshelf and editor. Entries stay in memory and reset on reload. Encrypted local persistence and optional user-owned cloud sync are planned. | [Product brief](products/dear-diary/README.md) · [Development instructions](products/dear-diary/AGENTS.md) |
 | Sagi Services | Static website built with Astro and React | [Project README](products/sagiservices-static/README.md) |
 
@@ -16,7 +16,7 @@ Each product has its own Git repository under `products/`. The parent repository
 
 | Tool | Use |
 | --- | --- |
-| [Lesson voices](tools/voice/README.md) | Makes the English and Tamil speech of the in-app lessons of Nexora |
+| [Lesson voices](tools/voice/README.md) | Makes the English and Tamil speech of the in-app lessons of LedgerPop |
 | [Pitch video](tools/pitch-video/README.md) | Makes the one-minute LedgerPop video for shop owners, in English and Tamil |
 
 ## Working directories
