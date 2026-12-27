@@ -18,6 +18,7 @@ Each product has its own Git repository under `products/`. The parent repository
 | --- | --- |
 | [Lesson voices](tools/voice/README.md) | Makes the English and Tamil speech of the in-app lessons of LedgerPop |
 | [Pitch video](tools/pitch-video/README.md) | Makes the one-minute LedgerPop video for shop owners, in English and Tamil |
+| [Claude Code usage](tools/claude-usage/README.md) | Shows Claude Code tokens and estimated cost on a local page |
 
 ## Working directories
 
